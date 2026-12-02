@@ -1,0 +1,507 @@
+@import "tailwindcss";
+
+:root {
+  /* World 1: Deep Obsidian Cinema */
+  --atelier-obsidian: #060605;
+  --atelier-obsidian-elevated: #0d0c09;
+  --atelier-obsidian-card: #15130e;
+
+  /* World 2: Sunlit Warm Cairo Travertine */
+  --atelier-travertine: #f4efe6;
+  --atelier-travertine-deep: #eae2d3;
+  --atelier-ink: #0b0a08;
+  --atelier-bronze: #544117;
+  --atelier-bronze-deep: #403314;
+
+  /* World 3: Imperial Obsidian-Bronze Velvet */
+  --atelier-velvet-abyss: #090806;
+  --atelier-velvet: #14110b;
+  --atelier-velvet-mid: #1e180f;
+
+  /* Precious Metallic Accents & Light Ink */
+  --atelier-gold: #d8b159;
+  --atelier-champagne: #e6d3a3;
+  --atelier-ivory: #f5f1e6;
+}
+
+@layer base {
+  html {
+    background-color: var(--atelier-obsidian);
+    color: var(--atelier-ivory);
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--atelier-obsidian);
+    color: var(--atelier-ivory);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #d8b159;
+    color: #060605;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d8b159;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .font-atelier-sans {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-display {
+    font-family: var(--font-sans), "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-atelier-serif,
+  .font-serif {
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  }
+
+  .tabular-nums-clean,
+  .mm-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bilingual Egyptian Arabic (RTL) typographic adaptation */
+  html[lang="ar"] body {
+    font-family: var(--font-ar-sans), "Cairo", ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-ar-sans), "Cairo", system-ui, sans-serif !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  html[lang="ar"] .font-atelier-sans,
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    font-family: var(--font-ar-sans), "Cairo", ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    line-height: 1.35 !important;
+  }
+
+  html[lang="ar"] .font-atelier-serif,
+  html[lang="ar"] .font-serif {
+    font-family: var(--font-ar-serif), var(--font-ar-sans), Georgia, serif !important;
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  html[lang="ar"] .uppercase,
+  html[lang="ar"] .tracking-widest,
+  html[lang="ar"] .tracking-wider,
+  html[lang="ar"] [class*="tracking-"] {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  /* Architectural World Surfaces */
+  .atelier-obsidian-sheen {
+    background:
+      radial-gradient(65% 55% at 74% 38%, rgba(216, 177, 89, 0.14) 0%, rgba(122, 92, 34, 0.12) 48%, transparent 100%),
+      radial-gradient(50% 45% at 14% 78%, rgba(216, 177, 89, 0.08) 0%, transparent 72%),
+      #060605;
+  }
+
+  .atelier-travertine-surface {
+    background:
+      radial-gradient(60% 50% at 85% 15%, rgba(230, 211, 163, 0.42) 0%, transparent 70%),
+      linear-gradient(180deg, #f4efe6 0%, #eae2d3 100%);
+    color: #0b0a08;
+  }
+
+  .atelier-velvet-surface {
+    background:
+      radial-gradient(55% 45% at 22% 18%, rgba(216, 177, 89, 0.18) 0%, transparent 65%),
+      radial-gradient(65% 55% at 82% 85%, rgba(168, 124, 34, 0.16) 0%, transparent 75%),
+      linear-gradient(165deg, #14110a 0%, #1b160d 48%, #070605 100%);
+  }
+
+  .atelier-vault-gradient {
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(216, 177, 89, 0.14) 0%, transparent 70%),
+      radial-gradient(55% 45% at 50% 100%, rgba(216, 177, 89, 0.1) 0%, transparent 70%),
+      linear-gradient(180deg, #060605 0%, #0d0c09 42%, #15110a 100%);
+  }
+
+  /* Architectural hairline grid texture */
+  .atelier-hairline-grid {
+    background-image:
+      linear-gradient(to right, rgba(216, 177, 89, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(216, 177, 89, 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Dual Opposite-Direction Kinetic Marquee */
+  .atelier-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .atelier-marquee-forward {
+    animation: atelierMarqueeForward 36s linear infinite;
+  }
+
+  .atelier-marquee-reverse {
+    animation: atelierMarqueeReverse 42s linear infinite;
+  }
+
+  .atelier-marquee-shell:hover .atelier-marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Native details FAQ clean marker suppression */
+  details.atelier-faq > summary {
+    list-style: none;
+  }
+
+  details.atelier-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Subtle hide scrollbar for mobile horizontal swipe carousel */
+  .atelier-no-scrollbar {
+    scrollbar-width: none;
+  }
+  .atelier-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Native modal & drawer scroll container (isolated from Lenis smooth scroll) */
+  .atelier-modal-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(216, 177, 89, 0.45) transparent;
+  }
+
+  .atelier-modal-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .atelier-modal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .atelier-modal-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(216, 177, 89, 0.42);
+    border-radius: 9999px;
+  }
+
+  /* Luxury Metallic Gold Sheen & Specular Micro-Motion Utilities */
+  .atelier-gold-shimmer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .atelier-gold-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 22%,
+      rgba(255, 250, 232, 0.52) 48%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 250, 232, 0.35) 54%,
+      transparent 78%
+    );
+    transform: translateX(-140%) skewX(-18deg);
+    animation: atelierGoldSheen 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .atelier-gold-shimmer:hover::after {
+    animation: atelierGoldSheenHover 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .atelier-brand-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .atelier-brand-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(245, 241, 230, 0.42) 50%,
+      transparent 80%
+    );
+    transform: translateX(-140%) skewX(-18deg);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .atelier-brand-shine::after {
+    transform: translateX(140%) skewX(-18deg);
+  }
+
+  .atelier-card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .atelier-card-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      120deg,
+      transparent 28%,
+      rgba(230, 211, 163, 0.09) 48%,
+      rgba(216, 177, 89, 0.14) 50%,
+      transparent 70%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atelier-card-sheen:hover::before {
+    transform: translateX(130%);
+  }
+
+  .atelier-gold-border-glow {
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.52),
+      0 0 0 1px rgba(216, 177, 89, 0.28),
+      inset 0 1px 0 rgba(230, 211, 163, 0.22);
+  }
+
+  .atelier-specular-beam {
+    background-size: 200% 100%;
+    animation: atelierSpecularGlide 7.5s ease-in-out infinite;
+  }
+
+  .atelier-beacon-pulse {
+    animation: atelierBeaconPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* 3008 Unified Utilities: Native Checkboxes, Breadcrumbs, Scroll Strip & Details Accordion */
+  .mm-check {
+    accent-color: #d8b159;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .mm-scroll-strip {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #544117 transparent;
+  }
+
+  .mm-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mm-breadcrumb li + li::before {
+    content: "/" / "";
+    margin-inline-end: 0.5rem;
+    color: #b5aa92;
+  }
+
+  .mm-details {
+    border-block-end: 1px solid #2a2518;
+  }
+
+  .mm-details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    min-block-size: 3.5rem;
+    font-weight: 600;
+    color: var(--atelier-ivory);
+  }
+
+  .mm-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mm-details-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 9999px;
+    border: 1px solid #2a2518;
+    color: #d8b159;
+    flex-shrink: 0;
+    transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
+  }
+
+  .mm-details[open] .mm-details-plus {
+    transform: rotate(45deg);
+    background-color: #d8b159;
+    color: #060605;
+    border-color: #d8b159;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mm-details {
+      interpolate-size: allow-keywords;
+    }
+
+    .mm-details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 260ms ease, opacity 220ms ease, content-visibility 260ms ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .mm-details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes atelierMarqueeForward {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes atelierMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes atelierGoldSheen {
+  0%,
+  76% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(145%) skewX(-18deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(145%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes atelierGoldSheenHover {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(145%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes atelierSpecularGlide {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes atelierBeaconPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(216, 177, 89, 0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow: 0 0 10px 2px rgba(216, 177, 89, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-marquee-forward,
+  .atelier-marquee-reverse,
+  .atelier-gold-shimmer::after,
+  .atelier-specular-beam,
+  .atelier-beacon-pulse {
+    animation: none !important;
+  }
+
+  .atelier-brand-shine::after,
+  .atelier-card-sheen::before {
+    transition: none !important;
+    display: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .atelier-obsidian-sheen,
+  .atelier-travertine-surface,
+  .atelier-velvet-surface,
+  .atelier-vault-gradient {
+    border: 1px solid CanvasText;
+  }
+}
