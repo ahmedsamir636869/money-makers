@@ -7,47 +7,15 @@ import { ArrowUpRight, Building2, FileCheck2, Lock, Scale, User } from "lucide-r
 import { BUYER_PERSONAS, SPECIALTIES } from "@/data/atelierData";
 import { useAtelier } from "@/context/AtelierContext";
 
-const MANIFESTO_EN = [
-  "Not",
-  "a",
-  "bank.",
-  "Not",
-  "a",
-  "broker",
-  "promising",
-  "shortcuts.",
-  "Your",
-  "structured",
-  "Cairo",
-  "partner",
-  "from",
-  "first",
-  "document",
-  "to",
-  "bank",
-  "decision.",
-];
+const MANIFESTO_EN =
+  "Every financial profile is different. We assess your circumstances, explore relevant bank financing programs, and help you prepare and follow up on your application.".split(
+    " "
+  );
 
-const MANIFESTO_AR = [
-  "لسنا",
-  "بنكاً.",
-  "ولسنا",
-  "وسيطاً",
-  "يعدك",
-  "بحلول",
-  "وهمية.",
-  "نحن",
-  "شريكك",
-  "المنظّم",
-  "في",
-  "القاهرة",
-  "من",
-  "أول",
-  "مستند",
-  "حتى",
-  "قرار",
-  "البنك.",
-];
+const MANIFESTO_AR =
+  "كل عميل ليه ظروف مالية واحتياجات مختلفة. عشان كده بنبدأ بفهم وضعك المالي، وبندرس برامج التمويل البنكي اللي ممكن تناسبك، وبنساعدك في تجهيز طلبك ومتابعته مع البنك.".split(
+    " "
+  );
 
 const B2C_PERSONAS = BUYER_PERSONAS.filter((p) => p.segment === "B2C");
 const B2B_PERSONAS = BUYER_PERSONAS.filter((p) => p.segment === "B2B");
@@ -132,17 +100,20 @@ export function OriginalTravertineSplit() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Scroll-Illuminated Word-by-Word Manifesto */}
         <div ref={manifestoRef} className="max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#544117]">
+          <p className="text-xs font-bold tracking-[0.14em] text-[#544117]">
             {lang === "ar"
-              ? "ميثاق ماني ميكرز · القاهرة"
-              : "CHIAROSCURO MANIFESTO · CAIRO STANDARDS"}
+              ? "طريقتنا في تسهيل التمويل"
+              : "Our Approach to Financing"}
           </p>
-          <h2 className="mt-5 text-3xl font-bold leading-[1.22] tracking-[-0.02em] text-[#0B0A08] sm:text-5xl">
+          <h2 className="mt-5 text-2xl font-bold leading-[1.3] tracking-[-0.02em] text-[#0B0A08] sm:text-4xl lg:text-[2.65rem]">
             {words.map((word, idx) => {
               const highlightSerif =
                 lang === "en"
-                  ? word === "structured" || word === "Cairo" || word === "partner"
-                  : word === "شريكك" || word === "المنظّم" || word === "القاهرة";
+                  ? word === "relevant" ||
+                    word === "bank" ||
+                    word === "financing" ||
+                    word === "programs,"
+                  : word === "برامج" || word === "التمويل" || word === "البنكي";
               return (
                 <React.Fragment key={`${lang}-${idx}`}>
                   <span
@@ -151,7 +122,9 @@ export function OriginalTravertineSplit() {
                     }}
                     className={`inline-block transition-opacity duration-150 ${
                       highlightSerif
-                        ? "font-serif italic font-semibold text-[#544117]"
+                        ? lang === "en"
+                          ? "font-serif italic font-semibold text-[#544117]"
+                          : "font-extrabold text-[#544117]"
                         : "text-[#0B0A08]"
                     }`}
                   >
@@ -163,18 +136,18 @@ export function OriginalTravertineSplit() {
           </h2>
         </div>
 
-        {/* Interactive Expandable Dual-World Curtain (B2C vs B2B) */}
+        {/* Interactive Expandable Dual-World Curtain (Individuals vs Businesses) */}
         <div className="mt-14">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#544117]">
+            <p className="text-xs font-bold tracking-[0.06em] text-[#544117]">
               {lang === "ar"
-                ? "عالمان تحت سقف واحد · اختر قطاعك لاستعراض الشرائح الـ ١٢"
-                : "DUAL-WORLD CURTAIN · SELECT B2C OR B2B TO EXPAND ALL 12 PERSONAS"}
+                ? "اختار أفراد أو شركات عشان تعرف خيارات التمويل حسب احتياجك."
+                : "Choose Individuals or Businesses to explore 12 financing profiles."}
             </p>
             <LayoutGroup id={`travertine-segment-${lang}`}>
               <div
                 role="group"
-                aria-label={lang === "ar" ? "تبديل قطاع الأفراد والشركات" : "Switch between B2C and B2B curtain"}
+                aria-label={lang === "ar" ? "تبديل قطاع الأفراد والشركات" : "Switch between Individuals and Businesses"}
                 className="relative z-20 grid w-full grid-cols-2 items-center gap-1 rounded-full border border-[#C9BFA8] bg-[#EAE2D3] p-1 sm:inline-flex sm:w-auto sm:gap-1"
               >
                 {(["B2C", "B2B"] as const).map((seg) => {
@@ -203,11 +176,11 @@ export function OriginalTravertineSplit() {
                       <span className="relative z-10">
                         {seg === "B2C"
                           ? lang === "ar"
-                            ? "الأفراد (٦ شرائح)"
-                            : "B2C Individuals (6)"
+                            ? "الأفراد (6)"
+                            : "Individuals (6)"
                           : lang === "ar"
-                            ? "الشركات (٦ شرائح)"
-                            : "B2B Companies (6)"}
+                            ? "الشركات (6)"
+                            : "Businesses (6)"}
                       </span>
                     </motion.button>
                   );
@@ -216,7 +189,7 @@ export function OriginalTravertineSplit() {
             </LayoutGroup>
           </div>
 
-          <div className="flex flex-col gap-4 lg:h-[550px] lg:flex-row">
+          <div className="flex flex-col gap-4 lg:min-h-[580px] lg:flex-row">
             {/* B2C Panel */}
             <div
               data-segment="B2C"
@@ -234,7 +207,7 @@ export function OriginalTravertineSplit() {
                 alt={
                   lang === "ar"
                     ? "مكتب استشارات تمويل الأفراد في القاهرة"
-                    : "B2C individual financing advisory consultation desk in Cairo"
+                    : "Individual financing advisory consultation desk in Cairo"
                 }
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -250,10 +223,12 @@ export function OriginalTravertineSplit() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8B159] px-3 py-1 text-[11px] font-bold text-[#060605]">
                     <User className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{lang === "ar" ? "قطاع الأفراد · B2C" : "B2C INDIVIDUALS"}</span>
+                    <span>{lang === "ar" ? "الأفراد (6)" : "Individuals (6)"}</span>
                   </span>
                   <h3 className="mt-3 text-2xl font-bold text-[#F5F1E6] sm:text-3xl">
-                    {lang === "ar" ? "حلول تمويل الأفراد والمهن الحرة" : "Personal, Auto & Home Clarity"}
+                    {lang === "ar"
+                      ? "خيارات تمويل تناسب ظروف مالية مختلفة"
+                      : "Financing Options for Different Financial Profiles"}
                   </h3>
                 </div>
 
@@ -275,10 +250,10 @@ export function OriginalTravertineSplit() {
 
               {/* 6 B2C Persona Interactive Chips */}
               <div className="relative z-10 mt-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E6D3A3]">
+                <p className="text-xs font-semibold tracking-[0.04em] text-[#E6D3A3]">
                   {lang === "ar"
-                    ? "اضغط على فئتك لفتح قائمة المستندات المطلوبة:"
-                    : "Tap any individual profile for its bank checklist:"}
+                    ? "اختار الحالة الأقرب ليك عشان تعرف متطلبات التقديم."
+                    : "Select your profile to explore the relevant requirements."}
                 </p>
                 <div
                   className={`mt-3 grid gap-2 ${
@@ -293,9 +268,9 @@ export function OriginalTravertineSplit() {
                         e.stopPropagation();
                         openPersonaChecklist(persona.specialtyId);
                       }}
-                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/16 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#16130C]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
+                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/16 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#16130C]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
                     >
-                      <span className="truncate transition-colors group-hover:text-[#FFFBF0]">
+                      <span className="transition-colors group-hover:text-[#FFFBF0]">
                         {persona.title[lang]}
                       </span>
                       <ArrowUpRight
@@ -329,7 +304,7 @@ export function OriginalTravertineSplit() {
                 alt={
                   lang === "ar"
                     ? "تمويل المصانع والشركات ورأس المال العامل في مصر"
-                    : "B2B Egyptian industrial machinery and corporate expansion facility"
+                    : "Egyptian industrial machinery and business expansion facility"
                 }
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -345,10 +320,12 @@ export function OriginalTravertineSplit() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B159]/55 bg-[#060605]/75 px-3 py-1 text-[11px] font-bold text-[#E6D3A3]">
                     <Building2 className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
-                    <span>{lang === "ar" ? "قطاع الشركات · B2B" : "B2B COMPANIES"}</span>
+                    <span>{lang === "ar" ? "الشركات (6)" : "Businesses (6)"}</span>
                   </span>
                   <h3 className="mt-3 text-2xl font-bold text-[#F5F1E6] sm:text-3xl">
-                    {lang === "ar" ? "تمويل الشركات والمصانع وإعادة الهيكلة" : "Working Capital, Capex & Growth"}
+                    {lang === "ar"
+                      ? "تمويل التشغيل والمعدات والتوسعات"
+                      : "Financing for Operations, Equipment and Growth"}
                   </h3>
                 </div>
 
@@ -370,10 +347,10 @@ export function OriginalTravertineSplit() {
 
               {/* 6 B2B Persona Interactive Chips */}
               <div className="relative z-10 mt-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E6D3A3]">
+                <p className="text-xs font-semibold tracking-[0.04em] text-[#E6D3A3]">
                   {lang === "ar"
-                    ? "اضغط على حالة شركتك لاستعراض مستندات الائتمان:"
-                    : "Tap any company scenario for its corporate credit pack:"}
+                    ? "اختار احتياج شركتك عشان تعرف متطلبات التقديم."
+                    : "Select your business need to explore the relevant requirements."}
                 </p>
                 <div
                   className={`mt-3 grid gap-2 ${
@@ -388,9 +365,9 @@ export function OriginalTravertineSplit() {
                         e.stopPropagation();
                         openPersonaChecklist(persona.specialtyId);
                       }}
-                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/18 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#0D0C09]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
+                      className="group flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#F5F1E6]/18 bg-[#060605]/72 px-3.5 py-3 text-start text-xs font-medium leading-snug text-[#F5F1E6] backdrop-blur-md transition-all duration-250 hover:border-[#D8B159] hover:bg-[#0D0C09]/92 hover:shadow-[0_8px_24px_rgba(216,177,89,0.16)] active:scale-[0.985] lg:min-h-0 lg:py-2.5"
                     >
-                      <span className="truncate transition-colors group-hover:text-[#FFFBF0]">
+                      <span className="transition-colors group-hover:text-[#FFFBF0]">
                         {persona.title[lang]}
                       </span>
                       <ArrowUpRight
@@ -409,7 +386,7 @@ export function OriginalTravertineSplit() {
           </div>
         </div>
 
-        {/* Full-Width Sunlit Architectural Courtyard Strip + 3 Institutional Standards */}
+        {/* Full-Width Sunlit Architectural Courtyard Strip + 3 Service Standards */}
         <div className="mt-14 overflow-hidden rounded-[28px] border border-[#544117]/22 bg-[#EAE2D3] shadow-[0_18px_50px_rgba(6,6,5,0.08)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="relative min-h-[260px] lg:col-span-6 lg:min-h-[340px]">
@@ -428,13 +405,13 @@ export function OriginalTravertineSplit() {
 
             <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#544117]">
-                  {lang === "ar" ? "معايير ماني ميكرز المؤسسية" : "INSTITUTIONAL CAIRO STANDARDS"}
+                <p className="text-xs font-bold tracking-[0.14em] text-[#544117]">
+                  {lang === "ar" ? "معايير خدماتنا" : "Our Service Standards"}
                 </p>
                 <h3 className="mt-2.5 text-2xl font-bold text-[#0B0A08] sm:text-3xl">
                   {lang === "ar"
-                    ? "مش بس أوراق... دليل حقيقي لرحلتك."
-                    : "Not just paperwork. Real guidance."}
+                    ? "دورنا مش مجرد تجهيز ورق. إحنا بنساعدك تفهم كل خطوة."
+                    : "More Than Paperwork. Guidance at Every Step."}
                 </h3>
               </div>
 
@@ -442,36 +419,42 @@ export function OriginalTravertineSplit() {
                 <div className="rounded-2xl border border-[#544117]/18 bg-[#F4EFE6] p-4">
                   <FileCheck2 className="h-5 w-5 text-[#544117]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold text-[#0B0A08]">
-                    {lang === "ar" ? "نطاق أتعاب مكتوب" : "Written Fee Scope"}
+                    {lang === "ar"
+                      ? "تفاصيل خدمة واضحة ومكتوبة"
+                      : "Clear, Written Service Terms"}
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#403314]">
                     {lang === "ar"
-                      ? "أتعاب تيسير واضحة ومعلنة قبل البدء ومفصولة عن مصاريف البنك."
-                      : "Success-based terms disclosed upfront, separate from bank fees."}
+                      ? "بنوضحلك من البداية تفاصيل خدمتنا وأتعابها، بشكل منفصل عن مصاريف البنك."
+                      : "We explain our service terms and fees upfront, separately from bank charges."}
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-[#544117]/18 bg-[#F4EFE6] p-4">
                   <Lock className="h-5 w-5 text-[#544117]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold text-[#0B0A08]">
-                    {lang === "ar" ? "بدون بيانات حساسة أونلاين" : "Zero Sensitive Data Online"}
+                    {lang === "ar"
+                      ? "خصوصية بياناتك أولوية"
+                      : "Your Sensitive Data Stays Private"}
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#403314]">
                     {lang === "ar"
-                      ? "لا نجمع الرقم القومي أو أرقام الحسابات عبر نماذج الإنترنت."
-                      : "Never submit National IDs or bank account numbers via web forms."}
+                      ? "مش مطلوب منك تدخل رقمك القومي أو رقم حسابك البنكي في نماذج الموقع."
+                      : "Do not enter your national ID or bank account number in website forms."}
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-[#544117]/18 bg-[#F4EFE6] p-4">
                   <Scale className="h-5 w-5 text-[#544117]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold text-[#0B0A08]">
-                    {lang === "ar" ? "رؤية مصرفية مستقلة" : "Independent Multi-Bank View"}
+                    {lang === "ar"
+                      ? "رؤية أوسع لخيارات التمويل البنكي"
+                      : "A Broader View of Bank Financing"}
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#403314]">
                     {lang === "ar"
-                      ? "مقارنة موضوعية بين البرامج البنكية المتاحة لحالتك الفعلية."
-                      : "Objective comparison across licensed Egyptian banking channels."}
+                      ? "بنساعدك تقارن بين برامج التمويل وتفهم شروطها قبل ما تبدأ التقديم."
+                      : "We help you compare relevant financing programs and understand their requirements before applying."}
                   </p>
                 </div>
               </div>
@@ -480,12 +463,12 @@ export function OriginalTravertineSplit() {
                 <button
                   type="button"
                   onClick={() => openCallbackModal()}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0B0A08] px-6 py-3 text-xs font-bold text-[#F5F1E6] transition-colors hover:bg-[#544117]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0B0A08] px-6 py-3 text-xs font-bold text-[#F5F1E6] transition-colors hover:bg-[#544117]"
                 >
                   <span>
                     {lang === "ar"
-                      ? "ناقش نطاق الأتعاب والأهلية مع مستشار القاهرة"
-                      : "Discuss Eligibility & Written Scope"}
+                      ? "اعرف شروط التقديم وتفاصيل الخدمة"
+                      : "Discuss Eligibility and Service Terms"}
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
                 </button>

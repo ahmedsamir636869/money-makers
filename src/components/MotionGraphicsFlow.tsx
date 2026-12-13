@@ -25,56 +25,92 @@ interface GoalNode {
 const B2C_NODES: GoalNode[] = [
   {
     id: "car",
-    label: { en: "Car Loan", ar: "قرض سيارة" },
-    sub: { en: "300K – 4M", ar: "300 ألف – 4م" },
+    label: { en: "Car loan", ar: "تمويل السيارات" },
+    sub: { en: "Individual Financing", ar: "تمويل الأفراد" },
     cy: 74,
-    pathD: "M 220 74 C 315 74, 330 170, 412 170",
+    pathD: "M 238 74 C 315 74, 336 170, 412 170",
   },
   {
     id: "home",
-    label: { en: "Home Mortgage", ar: "تمويل عقاري" },
-    sub: { en: "800K – 15M", ar: "800 ألف – 15م" },
+    label: { en: "Property Financing", ar: "التمويل العقاري" },
+    sub: { en: "Individual Financing", ar: "تمويل الأفراد" },
     cy: 170,
-    pathD: "M 220 170 C 310 170, 335 170, 412 170",
+    pathD: "M 238 170 C 315 170, 336 170, 412 170",
   },
   {
     id: "personal",
-    label: { en: "Personal / Buyout", ar: "شخصي / مديونية" },
-    sub: { en: "50K – 3M", ar: "50 ألف – 3م" },
+    label: { en: "Personal Loan / Buyout", ar: "قرض شخصي أو شراء مديونية" },
+    sub: { en: "Individual Financing", ar: "تمويل الأفراد" },
     cy: 266,
-    pathD: "M 220 266 C 315 266, 330 170, 412 170",
+    pathD: "M 238 266 C 315 266, 336 170, 412 170",
   },
 ];
 
 const B2B_NODES: GoalNode[] = [
   {
     id: "wc",
-    label: { en: "Working Capital", ar: "رأس مال عامل" },
-    sub: { en: "1M – 25M+", ar: "1 – 25+ مليون" },
+    label: { en: "Working Capital", ar: "تمويل رأس المال العامل" },
+    sub: { en: "Business Financing", ar: "تمويل الشركات" },
     cy: 74,
-    pathD: "M 220 74 C 315 74, 330 170, 412 170",
+    pathD: "M 238 74 C 315 74, 336 170, 412 170",
   },
   {
     id: "machinery",
-    label: { en: "Factory Machinery", ar: "آلات ومعدات" },
-    sub: { en: "2M – 40M+", ar: "2 – 40+ مليون" },
+    label: { en: "Machinery & Equipment", ar: "تمويل الماكينات والمعدات" },
+    sub: { en: "Business Financing", ar: "تمويل الشركات" },
     cy: 170,
-    pathD: "M 220 170 C 310 170, 335 170, 412 170",
+    pathD: "M 238 170 C 315 170, 336 170, 412 170",
   },
   {
     id: "restructure",
-    label: { en: "Debt Restructure", ar: "إعادة هيكلة" },
-    sub: { en: "Bespoke Audit", ar: "دراسة مخصصة" },
+    label: { en: "Financial Challenges", ar: "شركات بتواجه تحديات مالية" },
+    sub: { en: "Business Financing", ar: "تمويل الشركات" },
     cy: 266,
-    pathD: "M 220 266 C 315 266, 330 170, 412 170",
+    pathD: "M 238 266 C 315 266, 336 170, 412 170",
   },
 ];
 
 const VAULT_PIPS = [
-  { id: "id", label: { en: "ID", ar: "هوية" }, x: 432, y: 108 },
-  { id: "inc", label: { en: "Income", ar: "دخل" }, x: 528, y: 108 },
-  { id: "file", label: { en: "Bank File", ar: "ملف بنكي" }, x: 432, y: 232 },
-  { id: "dbr", label: { en: "DBR", ar: "عبء دين" }, x: 528, y: 232 },
+  {
+    id: "id",
+    label: { en: "Identification", ar: "إثبات الهوية" },
+    rx: 304,
+    ry: 22,
+    rw: 176,
+    anchorX: 440,
+    anchorY: 112,
+    isTop: true,
+  },
+  {
+    id: "inc",
+    label: { en: "Income", ar: "إثبات الدخل" },
+    rx: 492,
+    ry: 22,
+    rw: 176,
+    anchorX: 520,
+    anchorY: 112,
+    isTop: true,
+  },
+  {
+    id: "file",
+    label: { en: "Bank Documents", ar: "المستندات البنكية" },
+    rx: 288,
+    ry: 286,
+    rw: 184,
+    anchorX: 440,
+    anchorY: 228,
+    isTop: false,
+  },
+  {
+    id: "dbr",
+    label: { en: "Debt Burden Ratio", ar: "نسبة الأقساط والالتزامات للدخل" },
+    rx: 484,
+    ry: 286,
+    rw: 214,
+    anchorX: 520,
+    anchorY: 228,
+    isTop: false,
+  },
 ];
 
 export function MotionGraphicsFlow() {
@@ -95,7 +131,7 @@ export function MotionGraphicsFlow() {
   const activeNode = nodes[selectedIdx] ?? nodes[0];
   const animateMotionActive = !paused && !prefersReduced;
 
-  const outPath = "M 548 170 C 630 170, 650 170, 718 170";
+  const outPath = "M 548 170 C 625 170, 645 170, 714 170";
 
   return (
     <section
@@ -105,14 +141,14 @@ export function MotionGraphicsFlow() {
       {/* Header Row: Concise Headline + Sector Switch + WCAG 2.2.2 Motion Pause Toggle */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:mb-8 md:flex-row md:items-end">
         <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D8B159]">
-            {isAr ? "محرك الحركة التفاعلي" : "LIVE MOTION ENGINE"}
+          <p className="text-xs font-bold tracking-[0.12em] text-[#D8B159]">
+            {isAr ? "دليل تفاعلي للتمويل" : "Interactive Financing Guide"}
           </p>
           <h2
             id="capital-flow-heading"
             className="font-display text-3xl font-bold text-[#F7F4EC] sm:text-5xl"
           >
-            {isAr ? "مسار ملفك إلى البنك" : "Capital Flow Engine"}
+            {isAr ? "رحلتك مع التمويل، خطوة بخطوة." : "Your Financing Journey"}
           </h2>
         </div>
 
@@ -148,7 +184,7 @@ export function MotionGraphicsFlow() {
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{isAr ? "أفراد B2C" : "B2C Individuals"}</span>
+                  <span>{isAr ? "تمويل الأفراد" : "Individual Financing"}</span>
                 </span>
               </motion.button>
               <motion.button
@@ -175,7 +211,7 @@ export function MotionGraphicsFlow() {
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{isAr ? "شركات B2B" : "B2B Companies"}</span>
+                  <span>{isAr ? "تمويل الشركات" : "Business Financing"}</span>
                 </span>
               </motion.button>
             </div>
@@ -209,11 +245,11 @@ export function MotionGraphicsFlow() {
             <span>
               {paused
                 ? isAr
-                  ? "تشغيل الحركة"
-                  : "Play Motion"
+                  ? "شغّل العرض"
+                  : "Play Animation"
                 : isAr
-                ? "إيقاف الحركة"
-                : "Pause Motion"}
+                ? "وقّف العرض"
+                : "Pause Animation"}
             </span>
           </motion.button>
         </div>
@@ -243,9 +279,6 @@ export function MotionGraphicsFlow() {
                 aria-hidden="true"
               />
               <span>{node.label[lang]}</span>
-              <span className="text-[11px] text-[#D8B159] mm-tabular">
-                {node.sub[lang]}
-              </span>
             </motion.button>
           );
         })}
@@ -265,26 +298,23 @@ export function MotionGraphicsFlow() {
         <div className="relative z-10 flex flex-col items-stretch md:hidden">
           {/* Node 1: Active Goal Selected */}
           <div className="rounded-2xl border border-[#D8B159]/65 bg-[#19140B] p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#D8B159]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.06em] text-[#D8B159]">
                 <span className="h-2 w-2 rounded-full bg-[#D8B159]" aria-hidden="true" />
-                <span>{isAr ? "٠١ · هدف التمويل المختار" : "01 · GOAL SELECTED"}</span>
-              </span>
-              <span className="tabular-nums-clean rounded-full border border-[#D8B159]/40 bg-[#0B0A08] px-2.5 py-0.5 text-[11px] font-bold text-[#E6D3A3]">
-                {activeNode.sub[lang]}
+                <span>{isAr ? "01 | هدف التمويل" : "01 | Financing Goal"}</span>
               </span>
             </div>
             <p className="mt-2 text-lg font-extrabold text-[#F7F4EC]">
               {activeNode.label[lang]}
             </p>
-            <p className="mt-0.5 text-xs text-[#E6D3A3]/75">
+            <p className="mt-0.5 text-xs text-[#E6D3A3]/82">
               {sector === "b2c"
                 ? isAr
-                  ? "مسار قطاع الأفراد · تنظيم مستندي مسبق"
-                  : "B2C Individual Track · Pre-audited dossier"
+                  ? "تمويل الأفراد | مراجعة الطلب"
+                  : "Individual Financing | Application Review"
                 : isAr
-                  ? "مسار قطاع الشركات · تجهيز للجنة الائتمان"
-                  : "B2B Corporate Track · Credit-committee ready"}
+                  ? "تمويل الشركات | مراجعة الطلب"
+                  : "Business Financing | Application Review"}
             </p>
           </div>
 
@@ -300,21 +330,22 @@ export function MotionGraphicsFlow() {
             )}
           </div>
 
-          {/* Node 2: MM VAULT FILE AUDIT */}
+          {/* Node 2: Money Makers File Review | 4 Checks */}
           <div className="rounded-2xl border-2 border-[#D8B159]/75 bg-gradient-to-b from-[#1E180D] via-[#12100B] to-[#0B0A08] p-4 shadow-[0_18px_48px_rgba(216,177,89,0.14)]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#E6D3A3]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
-                <span>{isAr ? "٠٢ · خزنة ماني ميكرز" : "02 · MM VAULT FILE AUDIT"}</span>
-              </span>
-              <span className="rounded-full bg-[#D8B159] px-2.5 py-0.5 text-[10px] font-extrabold text-[#050504]">
-                {isAr ? "٤ فحوصات" : "4 CHECKS"}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#E6D3A3]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D8B159]" aria-hidden="true" />
+                <span>
+                  {isAr
+                    ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
+                    : "Money Makers File Review | 4 Checks"}
+                </span>
               </span>
             </div>
             <p className="mt-1.5 text-sm font-bold text-[#F7F4EC]">
               {isAr
-                ? "تدقيق المستندات ونسبة عبء الدين قبل التقديم"
-                : "Pre-Underwriting Audit & DBR Alignment"}
+                ? "مراجعة وضعك المالي وقدرتك على السداد"
+                : "Reviewing Your Profile and Repayment Capacity"}
             </p>
 
             {/* 4 Golden Check Chips */}
@@ -322,10 +353,10 @@ export function MotionGraphicsFlow() {
               {VAULT_PIPS.map((pip, idx) => (
                 <div
                   key={pip.id}
-                  className="flex items-center gap-2 rounded-xl border border-[#D8B159]/40 bg-[#0A0907]/90 px-3 py-2"
+                  className="flex items-start gap-2 rounded-xl border border-[#D8B159]/40 bg-[#0A0907]/90 px-3 py-2.5"
                 >
                   <motion.span
-                    className="h-2 w-2 shrink-0 rounded-full bg-[#D8B159]"
+                    className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D8B159]"
                     animate={
                       animateMotionActive
                         ? { opacity: [0.45, 1, 0.45], scale: [0.9, 1.25, 0.9] }
@@ -338,7 +369,7 @@ export function MotionGraphicsFlow() {
                     }}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-bold text-[#F7F4EC]">
+                  <span className="text-[11px] font-bold leading-snug text-[#F7F4EC]">
                     {pip.label[lang]}
                   </span>
                 </div>
@@ -358,19 +389,22 @@ export function MotionGraphicsFlow() {
             )}
           </div>
 
-          {/* Node 3: CAIRO PARTNER BANKS */}
+          {/* Node 3: Bank Submission */}
           <div className="rounded-2xl border border-[#D8B159]/55 bg-[#16130C] p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#D8B159]">
-                <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isAr ? "٠٣ · البنوك المصرية الشريكة" : "03 · CAIRO PARTNER BANKS"}</span>
-              </span>
-              <span className="rounded-full border border-[#2A2518] bg-[#050504] px-2.5 py-0.5 text-[10px] font-bold text-[#E6D3A3]">
-                {isAr ? "القرار حصري للبنك" : "Bank Solely Decides"}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] text-[#D8B159]">
+                <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {isAr
+                    ? "التقديم للبنك | القرار النهائي للبنك"
+                    : "Bank Submission | Final Decision by the Bank"}
+                </span>
               </span>
             </div>
             <p className="mt-2 text-base font-extrabold text-[#F7F4EC]">
-              {isAr ? "التقديم والمتابعة حتى قرار البنك" : "Structured Submission to Bank Decision"}
+              {isAr
+                ? "من تقديم الملف لحد قرار البنك"
+                : "From Application to Bank Decision"}
             </p>
           </div>
 
@@ -383,342 +417,435 @@ export function MotionGraphicsFlow() {
           >
             <span className="relative z-10">
               {isAr
-                ? "ابدأ فحص ٣٠ ثانية الموجه لهذا المسار"
-                : "Start 30s Guided Check for This Track"}
+                ? "ابدأ وحدد احتياجك للتمويل"
+                : "Start Your 30-Second Financing Guide"}
             </span>
             <ArrowRight className="relative z-10 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </motion.button>
         </div>
 
-        {/* EXACT PRESERVED DESKTOP (>= 768px) HORIZONTAL 920x340 SVG ENGINE */}
-        <div dir="ltr" className="hidden md:block">
-          <svg
-            viewBox="0 0 920 340"
-            role="img"
-            aria-label={
-              isAr
-                ? `رسم حركي يوضح تدفق ملف ${activeNode.label.ar} عبر خزنة موني ميكرز إلى قنوات البنوك المصرية`
-                : `Animated capital flow diagram routing ${activeNode.label.en} through Money Makers File Vault to Cairo Banking Channels`
-            }
-            className="relative z-10 h-auto w-full"
-          >
-            <defs>
-              <linearGradient
-                id={goldStrokeId}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#A87C22" />
-                <stop offset="50%" stopColor="#F5E6B8" />
-                <stop offset="100%" stopColor="#D8B159" />
-              </linearGradient>
-              <radialGradient id={obsidianCoreId} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#241D11" />
-                <stop offset="100%" stopColor="#050504" />
-              </radialGradient>
-              <filter
-                id={glowFilterId}
-                x="-25%"
-                y="-25%"
-                width="150%"
-                height="150%"
-              >
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Subtle Technical Grid Lines */}
-            <g stroke="#2A2518" strokeWidth="0.7" opacity="0.5">
-              <line x1="0" y1="85" x2="920" y2="85" strokeDasharray="4 8" />
-              <line x1="0" y1="170" x2="920" y2="170" strokeDasharray="4 8" />
-              <line x1="0" y1="255" x2="920" y2="255" strokeDasharray="4 8" />
-            </g>
-
-            {/* Inactive Paths */}
-            {nodes.map((node, idx) => (
-              <path
-                key={`bg-${node.id}`}
-                d={node.pathD}
-                fill="none"
-                stroke={idx === selectedIdx ? "#4A3916" : "#2A2518"}
-                strokeWidth={idx === selectedIdx ? "3" : "1.5"}
-              />
-            ))}
-            <path d={outPath} fill="none" stroke="#2A2518" strokeWidth="3" />
-
-            {/* Active Luminous Input Path Draw-On */}
-            <motion.path
-              key={`active-${sector}-${activeNode.id}`}
-              d={activeNode.pathD}
-              fill="none"
-              stroke={`url(#${goldStrokeId})`}
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              filter={`url(#${glowFilterId})`}
-              initial={{ pathLength: prefersReduced ? 1 : 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-            />
-
-            {/* Active Luminous Output Path Draw-On */}
-            <motion.path
-              key={`out-${sector}-${activeNode.id}`}
-              d={outPath}
-              fill="none"
-              stroke={`url(#${goldStrokeId})`}
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              filter={`url(#${glowFilterId})`}
-              initial={{ pathLength: prefersReduced ? 1 : 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            />
-
-            {/* Traveling Glowing Pulse Particles */}
-            {animateMotionActive && (
-              <>
-                <circle r="5.5" fill="#F7F4EC" filter={`url(#${glowFilterId})`}>
-                  <animateMotion
-                    dur="2.2s"
-                    repeatCount="indefinite"
-                    path={activeNode.pathD}
-                  />
-                </circle>
-                <circle r="5.5" fill="#D8B159" filter={`url(#${glowFilterId})`}>
-                  <animateMotion
-                    dur="1.9s"
-                    begin="0.4s"
-                    repeatCount="indefinite"
-                    path={outPath}
-                  />
-                </circle>
-              </>
-            )}
-
-            {/* Left: 3 Selectable Goal Nodes */}
-            {nodes.map((node, idx) => {
-              const active = idx === selectedIdx;
-              return (
-                <g
-                  key={node.id}
-                  onClick={() => setSelectedIdx(idx)}
-                  style={{ cursor: "pointer" }}
+        {/* DESKTOP (>= 768px) HORIZONTAL 920x340 SVG ENGINE + 3-STEP SUMMARY STRIP */}
+        <div className="hidden md:block">
+          <div dir="ltr">
+            <svg
+              viewBox="0 0 920 340"
+              role="img"
+              aria-label={
+                isAr
+                  ? `رسم حركي يوضح مراجعة ملف ${activeNode.label.ar} مع Money Makers حتى قرار البنك`
+                  : `Animated financing journey diagram routing ${activeNode.label.en} through Money Makers File Review to Bank Decision`
+              }
+              className="relative z-10 h-auto w-full"
+            >
+              <defs>
+                <linearGradient
+                  id={goldStrokeId}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
                 >
-                  <rect
-                    x="22"
-                    y={node.cy - 28}
-                    width="198"
-                    height="56"
-                    rx="14"
-                    fill={active ? "#241D11" : "#12100C"}
-                    stroke={active ? "#D8B159" : "#2A2518"}
-                    strokeWidth={active ? "2" : "1.2"}
-                  />
-                  <circle
-                    cx="44"
-                    cy={node.cy}
-                    r="5.5"
-                    fill={active ? "#D8B159" : "#4A3916"}
-                  />
-                  <text
-                    x="60"
-                    y={node.cy - 3}
-                    fill="#F7F4EC"
-                    fontSize="13.5"
-                    fontWeight="700"
-                  >
-                    {node.label[lang]}
-                  </text>
-                  <text
-                    x="60"
-                    y={node.cy + 14}
-                    fill={active ? "#D8B159" : "#B5AA92"}
-                    fontSize="11"
-                    fontWeight="600"
-                  >
-                    {node.sub[lang]}
-                  </text>
-                </g>
-              );
-            })}
+                  <stop offset="0%" stopColor="#A87C22" />
+                  <stop offset="50%" stopColor="#F5E6B8" />
+                  <stop offset="100%" stopColor="#D8B159" />
+                </linearGradient>
+                <radialGradient id={obsidianCoreId} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#241D11" />
+                  <stop offset="100%" stopColor="#050504" />
+                </radialGradient>
+                <filter
+                  id={glowFilterId}
+                  x="-25%"
+                  y="-25%"
+                  width="150%"
+                  height="150%"
+                >
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-            {/* Center: Orbiting Money Makers File Vault */}
-            <g transform="translate(480 170)">
-              {/* Outer Dashed Rotating Ring */}
-              <motion.circle
-                r="78"
-                fill="none"
-                stroke="#2A2518"
-                strokeWidth="1.5"
-                strokeDasharray="6 6"
-                animate={animateMotionActive ? { rotate: 360 } : { rotate: 0 }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 24,
-                  ease: "linear",
-                }}
-              />
-              {/* Inner Gold Arc Ring */}
-              <motion.circle
-                r="64"
+              {/* Subtle Technical Grid Lines */}
+              <g stroke="#2A2518" strokeWidth="0.7" opacity="0.5">
+                <line x1="0" y1="85" x2="920" y2="85" strokeDasharray="4 8" />
+                <line x1="0" y1="170" x2="920" y2="170" strokeDasharray="4 8" />
+                <line x1="0" y1="255" x2="920" y2="255" strokeDasharray="4 8" />
+              </g>
+
+              {/* Inactive Paths */}
+              {nodes.map((node, idx) => (
+                <path
+                  key={`bg-${node.id}`}
+                  d={node.pathD}
+                  fill="none"
+                  stroke={idx === selectedIdx ? "#4A3916" : "#2A2518"}
+                  strokeWidth={idx === selectedIdx ? "3" : "1.5"}
+                />
+              ))}
+              <path d={outPath} fill="none" stroke="#2A2518" strokeWidth="3" />
+
+              {/* Active Luminous Input Path Draw-On */}
+              <motion.path
+                key={`active-${sector}-${activeNode.id}`}
+                d={activeNode.pathD}
                 fill="none"
                 stroke={`url(#${goldStrokeId})`}
-                strokeWidth="2.4"
-                strokeDasharray="95 32 45 32"
-                animate={animateMotionActive ? { rotate: -360 } : { rotate: 0 }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 16,
-                  ease: "linear",
-                }}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                filter={`url(#${glowFilterId})`}
+                initial={{ pathLength: prefersReduced ? 1 : 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
               />
-              {/* Obsidian-Bronze Core */}
-              <circle
-                r="52"
-                fill={`url(#${obsidianCoreId})`}
-                stroke="#D8B159"
-                strokeWidth="1.5"
-              />
-              <text
-                x="0"
-                y="-6"
-                textAnchor="middle"
-                fill="#D8B159"
-                fontSize="15"
-                fontWeight="800"
-                letterSpacing="2"
-              >
-                MM VAULT
-              </text>
-              <text
-                x="0"
-                y="14"
-                textAnchor="middle"
-                fill="#F7F4EC"
-                fontSize="10.5"
-                fontWeight="600"
-              >
-                {isAr ? "تنظيم وتجهيز" : "FILE AUDIT"}
-              </text>
-            </g>
 
-            {/* 4 Live Check Pips Around Vault */}
-            {VAULT_PIPS.map((pip, idx) => (
-              <g key={pip.id}>
-                <rect
-                  x={pip.x - 42}
-                  y={pip.y - 14}
-                  width="84"
-                  height="28"
-                  rx="14"
-                  fill="#12100C"
+              {/* Active Luminous Output Path Draw-On */}
+              <motion.path
+                key={`out-${sector}-${activeNode.id}`}
+                d={outPath}
+                fill="none"
+                stroke={`url(#${goldStrokeId})`}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                filter={`url(#${glowFilterId})`}
+                initial={{ pathLength: prefersReduced ? 1 : 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+              />
+
+              {/* Traveling Glowing Pulse Particles */}
+              {animateMotionActive && (
+                <>
+                  <circle r="5.5" fill="#F7F4EC" filter={`url(#${glowFilterId})`}>
+                    <animateMotion
+                      dur="2.2s"
+                      repeatCount="indefinite"
+                      path={activeNode.pathD}
+                    />
+                  </circle>
+                  <circle r="5.5" fill="#D8B159" filter={`url(#${glowFilterId})`}>
+                    <animateMotion
+                      dur="1.9s"
+                      begin="0.4s"
+                      repeatCount="indefinite"
+                      path={outPath}
+                    />
+                  </circle>
+                </>
+              )}
+
+              {/* Left: 3 Selectable Goal Nodes */}
+              {nodes.map((node, idx) => {
+                const active = idx === selectedIdx;
+                return (
+                  <g
+                    key={node.id}
+                    onClick={() => setSelectedIdx(idx)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <rect
+                      x="14"
+                      y={node.cy - 28}
+                      width="224"
+                      height="56"
+                      rx="14"
+                      fill={active ? "#241D11" : "#12100C"}
+                      stroke={active ? "#D8B159" : "#2A2518"}
+                      strokeWidth={active ? "2" : "1.2"}
+                    />
+                    <circle
+                      cx="32"
+                      cy={node.cy}
+                      r="5"
+                      fill={active ? "#D8B159" : "#4A3916"}
+                    />
+                    <text
+                      x="46"
+                      y={node.cy - 3}
+                      fill="#F7F4EC"
+                      fontSize={node.label[lang].length > 20 ? "11.5" : "12.8"}
+                      fontWeight="700"
+                    >
+                      {node.label[lang]}
+                    </text>
+                    <text
+                      x="46"
+                      y={node.cy + 14}
+                      fill={active ? "#D8B159" : "#B5AA92"}
+                      fontSize="10.5"
+                      fontWeight="600"
+                    >
+                      {node.sub[lang]}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Leader Hairlines From Vault To 4 Checks */}
+              {VAULT_PIPS.map((pip) => (
+                <line
+                  key={`leader-${pip.id}`}
+                  x1={pip.rx + pip.rw / 2}
+                  y1={pip.isTop ? pip.ry + 30 : pip.ry}
+                  x2={pip.anchorX}
+                  y2={pip.anchorY}
                   stroke="#D8B159"
-                  strokeOpacity="0.6"
+                  strokeOpacity="0.32"
                   strokeWidth="1.2"
+                  strokeDasharray="3 4"
                 />
+              ))}
+
+              {/* Center: Orbiting Money Makers File Review Core */}
+              <g transform="translate(480 170)">
+                {/* Outer Dashed Rotating Ring */}
                 <motion.circle
-                  cx={pip.x - 27}
-                  cy={pip.y}
-                  r="4"
-                  fill="#D8B159"
-                  animate={
-                    animateMotionActive
-                      ? { opacity: [0.4, 1, 0.4], scale: [0.9, 1.2, 0.9] }
-                      : { opacity: 1, scale: 1 }
-                  }
+                  r="74"
+                  fill="none"
+                  stroke="#2A2518"
+                  strokeWidth="1.5"
+                  strokeDasharray="6 6"
+                  animate={animateMotionActive ? { rotate: 360 } : { rotate: 0 }}
                   transition={{
                     repeat: Infinity,
-                    duration: 2,
-                    delay: idx * 0.45,
+                    duration: 24,
+                    ease: "linear",
                   }}
                 />
+                {/* Inner Gold Arc Ring */}
+                <motion.circle
+                  r="62"
+                  fill="none"
+                  stroke={`url(#${goldStrokeId})`}
+                  strokeWidth="2.4"
+                  strokeDasharray="95 32 45 32"
+                  animate={animateMotionActive ? { rotate: -360 } : { rotate: 0 }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 16,
+                    ease: "linear",
+                  }}
+                />
+                {/* Obsidian-Bronze Core */}
+                <circle
+                  r="50"
+                  fill={`url(#${obsidianCoreId})`}
+                  stroke="#D8B159"
+                  strokeWidth="1.5"
+                />
                 <text
-                  x={pip.x + 6}
-                  y={pip.y + 4}
+                  x="0"
+                  y="-6"
+                  textAnchor="middle"
+                  fill="#D8B159"
+                  fontSize="10.2"
+                  fontWeight="800"
+                  letterSpacing="0.5"
+                >
+                  MONEY MAKERS
+                </text>
+                <text
+                  x="0"
+                  y="14"
                   textAnchor="middle"
                   fill="#F7F4EC"
                   fontSize="10.5"
-                  fontWeight="700"
+                  fontWeight="600"
                 >
-                  {pip.label[lang]}
+                  {isAr ? "مراجعة الملف" : "File Review"}
                 </text>
               </g>
-            ))}
 
-            {/* Right: Cairo Banking Channels Node */}
-            <g>
-              <rect
-                x="718"
-                y="108"
-                width="180"
-                height="124"
-                rx="18"
-                fill="#16130C"
-                stroke="#D8B159"
-                strokeWidth="2"
-              />
-              <text
-                x="808"
-                y="146"
-                textAnchor="middle"
-                fill="#D8B159"
-                fontSize="10.5"
-                fontWeight="700"
-                letterSpacing="1.4"
-              >
-                {isAr ? "القنوات البنكية" : "CAIRO BANKS"}
-              </text>
-              <text
-                x="808"
-                y="174"
-                textAnchor="middle"
-                fill="#F7F4EC"
-                fontSize="15.5"
-                fontWeight="800"
-              >
-                {isAr ? "قرار البنك" : "Bank Decision"}
-              </text>
-              <rect
-                x="738"
-                y="192"
-                width="140"
-                height="24"
-                rx="12"
-                fill="#050504"
-                stroke="#2A2518"
-              />
-              <text
-                x="808"
-                y="208"
-                textAnchor="middle"
-                fill="#E6D3A3"
-                fontSize="10"
-                fontWeight="600"
-              >
-                {isAr ? "القرار حصري للبنك" : "Bank Solely Decides"}
-              </text>
-            </g>
-          </svg>
+              {/* 4 Live Check Pips Around Core */}
+              {VAULT_PIPS.map((pip, idx) => (
+                <g key={pip.id}>
+                  <rect
+                    x={pip.rx}
+                    y={pip.ry}
+                    width={pip.rw}
+                    height="30"
+                    rx="15"
+                    fill="#12100C"
+                    stroke="#D8B159"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.2"
+                  />
+                  <motion.circle
+                    cx={pip.rx + 14}
+                    cy={pip.ry + 15}
+                    r="3.8"
+                    fill="#D8B159"
+                    animate={
+                      animateMotionActive
+                        ? { opacity: [0.4, 1, 0.4], scale: [0.9, 1.2, 0.9] }
+                        : { opacity: 1, scale: 1 }
+                    }
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2,
+                      delay: idx * 0.45,
+                    }}
+                  />
+                  <text
+                    x={pip.rx + pip.rw / 2 + 6}
+                    y={pip.ry + 19}
+                    textAnchor="middle"
+                    fill="#F7F4EC"
+                    fontSize={isAr && pip.id === "dbr" ? "9.5" : "10.5"}
+                    fontWeight="700"
+                  >
+                    {pip.label[lang]}
+                  </text>
+                </g>
+              ))}
+
+              {/* Right: Bank Submission Node */}
+              <g>
+                <rect
+                  x="714"
+                  y="98"
+                  width="192"
+                  height="144"
+                  rx="18"
+                  fill="#16130C"
+                  stroke="#D8B159"
+                  strokeWidth="2"
+                />
+                <text
+                  x="810"
+                  y="130"
+                  textAnchor="middle"
+                  fill="#D8B159"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  letterSpacing="0.8"
+                >
+                  {isAr ? "التقديم للبنك" : "Bank Submission"}
+                </text>
+                <text
+                  x="810"
+                  y="158"
+                  textAnchor="middle"
+                  fill="#F7F4EC"
+                  fontSize="13.5"
+                  fontWeight="800"
+                >
+                  {isAr ? "من تقديم الملف" : "From Application"}
+                </text>
+                <text
+                  x="810"
+                  y="177"
+                  textAnchor="middle"
+                  fill="#F7F4EC"
+                  fontSize="13.5"
+                  fontWeight="800"
+                >
+                  {isAr ? "لحد قرار البنك" : "to Bank Decision"}
+                </text>
+                <rect
+                  x="726"
+                  y="196"
+                  width="168"
+                  height="26"
+                  rx="13"
+                  fill="#050504"
+                  stroke="#2A2518"
+                />
+                <text
+                  x="810"
+                  y="213"
+                  textAnchor="middle"
+                  fill="#E6D3A3"
+                  fontSize={isAr ? "10.5" : "9.5"}
+                  fontWeight="600"
+                >
+                  {isAr ? "القرار النهائي للبنك" : "Final Decision by the Bank"}
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          {/* Desktop 3-Step Summary Strip & Guided CTA */}
+          <div className="relative z-10 mt-5 grid grid-cols-3 gap-4 border-t border-[#2A2518] pt-5">
+            <div className="rounded-xl border border-[#2A2518] bg-[#12100C]/90 p-3.5">
+              <p className="text-[11px] font-bold text-[#D8B159]">
+                {isAr ? "01 | هدف التمويل" : "01 | Financing Goal"}
+              </p>
+              <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
+                {activeNode.label[lang]}
+              </p>
+              <p className="mt-0.5 text-xs text-[#E6D3A3]/78">
+                {sector === "b2c"
+                  ? isAr
+                    ? "تمويل الأفراد | مراجعة الطلب"
+                    : "Individual Financing | Application Review"
+                  : isAr
+                    ? "تمويل الشركات | مراجعة الطلب"
+                    : "Business Financing | Application Review"}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#D8B159]/35 bg-[#16130C]/90 p-3.5">
+              <p className="text-[11px] font-bold text-[#D8B159]">
+                {isAr
+                  ? "مراجعة الملف مع Money Makers | 4 نقاط أساسية"
+                  : "Money Makers File Review | 4 Checks"}
+              </p>
+              <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
+                {isAr
+                  ? "مراجعة وضعك المالي وقدرتك على السداد"
+                  : "Reviewing Your Profile and Repayment Capacity"}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#2A2518] bg-[#12100C]/90 p-3.5">
+              <p className="text-[11px] font-bold text-[#D8B159]">
+                {isAr
+                  ? "التقديم للبنك | القرار النهائي للبنك"
+                  : "Bank Submission | Final Decision by the Bank"}
+              </p>
+              <p className="mt-1 text-sm font-bold text-[#F7F4EC]">
+                {isAr
+                  ? "من تقديم الملف لحد قرار البنك"
+                  : "From Application to Bank Decision"}
+              </p>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-5 flex justify-end">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => openJourneyModal(sector === "b2c" ? "B2C" : "B2B")}
+              className="atelier-gold-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-6 text-xs font-extrabold text-[#050504] shadow-[0_10px_28px_rgba(216,177,89,0.28)] transition-shadow hover:shadow-[0_12px_32px_rgba(216,177,89,0.42)]"
+            >
+              <span className="relative z-10">
+                {isAr
+                  ? "ابدأ وحدد احتياجك للتمويل"
+                  : "Start Your 30-Second Financing Guide"}
+              </span>
+              <ArrowRight className="relative z-10 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </motion.button>
+          </div>
         </div>
       </div>
 
-      {/* Directly Below: Visual "Alone vs. Money Makers" Animated Split Graphic (Knot to Line) */}
+      {/* Directly Below: Visual "Applying Independently vs. With Money Makers" Animated Split Graphic */}
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Left: Tangled Muted-Crimson Friction Loop */}
         <div className="rounded-2xl border border-[#2A2518] bg-[#12100C] p-5 sm:p-6">
-          <div className="flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#FCA5A5]">
-              {isAr ? "التقديم بمفردك" : "APPLYING ALONE"}
+          <div className="flex flex-col items-start gap-1.5">
+            <span className="text-xs font-bold tracking-[0.08em] text-[#FCA5A5]">
+              {isAr ? "لو بتقدم بنفسك" : "Applying Independently"}
             </span>
-            <span className="text-xs font-semibold text-[#B5AA92]">
-              {isAr ? "فروع · نواقص · تأخير" : "Branches · Gaps · Delays"}
-            </span>
+            <p className="text-xs font-medium leading-relaxed text-[#B5AA92]">
+              {isAr
+                ? "بتقارن شروط البنوك، وبتجهز الورق وبتتابع طلبك بنفسك."
+                : "Comparing bank requirements, preparing documents and following up independently."}
+            </p>
           </div>
           <svg
             viewBox="0 0 420 96"
@@ -745,15 +872,15 @@ export function MotionGraphicsFlow() {
 
         {/* Right: Single Crisp Champagne-Gold Vector Arc across 4 Glowing Steps */}
         <div className="rounded-2xl border border-[#D8B159]/45 bg-[#16130C]/90 p-5 sm:p-6">
-          <div className="flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#D8B159]">
-              {isAr ? "مع موني ميكرز" : "WITH MONEY MAKERS"}
+          <div className="flex flex-col items-start gap-1.5">
+            <span className="text-xs font-bold tracking-[0.08em] text-[#D8B159]">
+              {isAr ? "مع Money Makers" : "With Money Makers"}
             </span>
-            <span className="text-xs font-semibold text-[#F7F4EC]">
+            <p className="text-xs font-medium leading-relaxed text-[#F7F4EC]">
               {isAr
-                ? "01 استشارة ← 02 فحص ← 03 تقديم ← 04 متابعة"
-                : "01 Scope → 02 Audit → 03 Submit → 04 Follow-Up"}
-            </span>
+                ? "بندرس وضعك، ونراجع ملفك، ونساعدك في التقديم والمتابعة."
+                : "Assess your profile, review your documents, submit and follow up."}
+            </p>
           </div>
           <svg
             viewBox="0 0 420 96"

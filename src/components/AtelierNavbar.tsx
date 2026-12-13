@@ -16,43 +16,43 @@ const NAV_LINKS = [
     href: "/",
     en: "Home",
     ar: "الرئيسية",
-    subEn: "Cairo B2C & B2B overview & capital flow",
-    subAr: "نظرة شاملة على التمويل ومحرك تدفق الملفات",
+    subEn: "Bank financing options & interactive guide",
+    subAr: "خيارات التمويل البنكي والدليل التفاعلي",
   },
   {
     href: "/financing-solutions",
     en: "Solutions",
-    ar: "الحلول التمويلية",
-    subEn: "8 financing tracks & 12 Egyptian personas",
-    subAr: "٨ مسارات تمويلية و١٢ شريحة للأفراد والشركات",
+    ar: "حلول التمويل",
+    subEn: "Financing options for individuals & businesses",
+    subAr: "خيارات التمويل للأفراد والشركات",
   },
   {
     href: "/services",
     en: "Services",
     ar: "خدماتنا",
-    subEn: "5 advisory pillars & transparent fee matrix",
-    subAr: "٥ خدمات استشارية ومقارنة شفافية الأتعاب",
+    subEn: "Our advisory scope & clear service terms",
+    subAr: "خدماتنا وتفاصيل الخدمة الواضحة والمكتوبة",
   },
   {
     href: "/how-it-works",
     en: "How It Works",
-    ar: "كيف نعمل",
-    subEn: "4-step process, 7-profile checklist & FAQs",
-    subAr: "رحلة ٤ خطوات وقائمة الجاهزية والأسئلة الشائعة",
+    ar: "خطوات التعامل",
+    subEn: "4-stage journey, document checklists & FAQs",
+    subAr: "رحلة التمويل في 4 مراحل والورق المطلوب",
   },
   {
     href: "/about",
     en: "About Us",
-    ar: "من نحن",
-    subEn: "Cairo leadership desk & ethics charter",
-    subAr: "قصة ماني ميكرز والقيادة وميثاق الشفافية",
+    ar: "عن الشركة",
+    subEn: "Our approach, standards & Cairo team",
+    subAr: "طريقتنا في تسهيل التمويل وفريق العمل",
   },
   {
     href: "/contact",
     en: "Contact Us",
-    ar: "تواصل معنا",
-    subEn: "Official Cairo desks & consultation intake",
-    subAr: "المكاتب الرسمية ونموذج طلب الاستشارة",
+    ar: "تواصل معانا",
+    subEn: "Official contact channels & consultation request",
+    subAr: "طرق التواصل الرسمية وحجز الاستشارة",
   },
 ];
 
@@ -141,7 +141,7 @@ export function AtelierNavbar() {
         <div
           className={`relative mx-auto flex items-center justify-between gap-2 rounded-full border px-3 py-2 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:py-2.5 ${
             scrolled
-              ? "max-w-[1160px] border-[#D8B159]/42 bg-[#060605]/92 shadow-[0_20px_56px_rgba(0,0,0,0.78),0_0_28px_rgba(216,177,89,0.12)] backdrop-blur-2xl"
+              ? "max-w-[1220px] border-[#D8B159]/42 bg-[#060605]/92 shadow-[0_20px_56px_rgba(0,0,0,0.78),0_0_28px_rgba(216,177,89,0.12)] backdrop-blur-2xl"
               : "max-w-[1380px] border-[#F5F1E6]/12 bg-[#0D0C09]/68 shadow-[0_12px_36px_rgba(0,0,0,0.42)] backdrop-blur-md"
           }`}
         >
@@ -160,17 +160,17 @@ export function AtelierNavbar() {
           {/* Brand Lockup */}
           <Link
             href="/"
-            className="group relative z-10 flex shrink-0 items-center gap-2.5 rounded-full pe-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B159]"
+            className="group relative z-10 flex shrink-0 items-center gap-2 rounded-full pe-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B159] sm:gap-2.5 sm:pe-2"
           >
             <span className="atelier-brand-shine inline-flex rounded-[10px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
               <BrandMark className="h-8 w-8 sm:h-9 sm:w-9" decorative />
             </span>
-            <div className="flex flex-col leading-none">
-              <span className="font-atelier-sans text-xs font-bold tracking-[0.16em] text-[#F5F1E6] transition-colors group-hover:text-[#FFFBF0] sm:text-sm">
+            <div className="flex flex-col leading-tight">
+              <span className="font-atelier-sans text-xs font-bold leading-tight tracking-[0.14em] text-[#F5F1E6] transition-colors group-hover:text-[#FFFBF0] sm:text-sm sm:tracking-[0.16em]">
                 MONEY MAKERS
               </span>
-              <span className="mt-0.5 text-[10px] font-medium tracking-[0.14em] text-[#D8B159]">
-                {isAr ? "القاهرة · تيسير التمويل" : "CAIRO · EGYPT"}
+              <span className="mt-0.5 whitespace-nowrap text-[9px] font-medium leading-[1.35] tracking-[0.02em] text-[#D8B159] sm:text-[10px] sm:tracking-[0.04em]">
+                {isAr ? "التمويل البنكي بشكل أوضح." : "Bank Financing, Made Clearer."}
               </span>
             </div>
           </Link>
@@ -253,7 +253,7 @@ export function AtelierNavbar() {
                 aria-hidden="true"
                 className="atelier-beacon-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8B159]"
               />
-              <span>{isAr ? "دليل ٣٠ث" : "30s Guide"}</span>
+              <span>{isAr ? "دليل 30 ثانية" : "30s Guide"}</span>
             </motion.button>
 
             {/* Language Toggle With 180deg Globe Spin */}
@@ -274,10 +274,10 @@ export function AtelierNavbar() {
               >
                 <Globe className="h-3.5 w-3.5 text-[#D8B159]" />
               </motion.span>
-              <span>{lang === "en" ? "العربية" : "EN"}</span>
+              <span>{lang === "en" ? "العربية" : "English"}</span>
             </motion.button>
 
-            {/* Shimmering Gold Start Dossier CTA With Kinetic Dual-Arrow Swap */}
+            {/* Shimmering Gold Start Application CTA With Kinetic Dual-Arrow Swap */}
             <motion.button
               type="button"
               whileHover={{ scale: 1.025 }}
@@ -285,7 +285,7 @@ export function AtelierNavbar() {
               onClick={() => openCallbackModal()}
               className="atelier-gold-shimmer group hidden min-h-[38px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-4 py-2 text-xs font-bold tracking-[0.04em] text-[#060605] shadow-[0_8px_24px_rgba(216,177,89,0.28),inset_0_1px_0_rgba(255,250,235,0.65)] transition-shadow hover:shadow-[0_10px_30px_rgba(216,177,89,0.44),inset_0_1px_0_rgba(255,250,235,0.85)] sm:inline-flex"
             >
-              <span className="relative z-10">{isAr ? "ابدأ ملفك" : "Start Dossier"}</span>
+              <span className="relative z-10">{isAr ? "ابدأ ملفك" : "Start Application"}</span>
               <span
                 aria-hidden="true"
                 className="relative z-10 inline-flex h-3.5 w-3.5 overflow-hidden"
@@ -377,16 +377,16 @@ export function AtelierNavbar() {
                     <Compass className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#D8B159]">
-                      {isAr ? "دليل فوري · بدون تسجيل" : "INSTANT CHECK · NO LOGIN"}
+                    <p className="text-[10.5px] font-extrabold tracking-[0.08em] text-[#D8B159]">
+                      {isAr ? "دليل في 30 ثانية" : "30-Second Guide"}
                     </p>
                     <p className="mt-0.5 text-sm font-bold text-[#F5F1E6]">
-                      {isAr ? "رحلة ٣٠ ثانية التفاعلية" : "30-Second Guided Journey"}
+                      {isAr ? "ابدأ وحدد احتياجك للتمويل" : "Start Your Financing Guide"}
                     </p>
                     <p className="mt-0.5 text-[11px] leading-snug text-[#E6D3A3]/78">
                       {isAr
-                        ? "٣ خطوات سريعة: القطاع، الهدف، وتواصل المستشار"
-                        : "3 quick steps: Profile, Goal & Cairo Advisor Call"}
+                        ? "حدد نوع التمويل اللي محتاجه واطلب مكالمة من فريقنا."
+                        : "Choose your profile and financing goal, then request a call."}
                     </p>
                   </div>
                 </div>
@@ -475,7 +475,7 @@ export function AtelierNavbar() {
                   className="atelier-gold-shimmer flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-5 py-3 text-sm font-extrabold text-[#060605] transition-shadow hover:shadow-[0_10px_28px_rgba(216,177,89,0.38)]"
                 >
                   <span className="relative z-10">
-                    {isAr ? "ابدأ تجهيز ملفك البنكي" : "Start Your Cairo Dossier"}
+                    {isAr ? "ابدأ تجهيز ملفك" : "Start Your Application"}
                   </span>
                   <ArrowUpRight
                     className={`relative z-10 h-4 w-4 ${isAr ? "-scale-x-100" : ""}`}

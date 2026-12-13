@@ -25,8 +25,8 @@ const QUADRANTS = [
       en: "Luxury automobile in Cairo dusk glow",
       ar: "سيارة فاخرة في إضاءة غروب القاهرة",
     },
-    tag: { en: "CAR LOAN · B2C", ar: "قرض السيارة · أفراد" },
-    bracket: { en: "EGP 300K – 4M", ar: "300 ألف – 4 مليون" },
+    tag: { en: "Car Financing", ar: "تمويل السيارات" },
+    bracket: { en: "Individuals (B2C)", ar: "الأفراد" },
   },
   {
     num: "02",
@@ -36,8 +36,8 @@ const QUADRANTS = [
       en: "Aerial view of New Cairo corporate campus and fleet",
       ar: "لقطة جوية لمجمع شركات وأسطول نقل بالقاهرة الجديدة",
     },
-    tag: { en: "COMPANY EXPANSION · B2B", ar: "توسع الشركات · شركات" },
-    bracket: { en: "EGP 1M – 25M+", ar: "1 – 25+ مليون" },
+    tag: { en: "Business Expansion", ar: "تمويل توسعات الشركات" },
+    bracket: { en: "Businesses (B2B)", ar: "الشركات" },
   },
   {
     num: "03",
@@ -47,8 +47,8 @@ const QUADRANTS = [
       en: "Contemporary Egyptian architectural residence at golden hour",
       ar: "وحدة سكنية حديثة في مصر بإضاءة الغروب",
     },
-    tag: { en: "HOME MORTGAGE · B2C", ar: "التمويل العقاري · أفراد" },
-    bracket: { en: "EGP 800K – 15M", ar: "800 ألف – 15 مليون" },
+    tag: { en: "Property Financing", ar: "التمويل العقاري" },
+    bracket: { en: "Individuals (B2C)", ar: "الأفراد" },
   },
   {
     num: "04",
@@ -58,8 +58,8 @@ const QUADRANTS = [
       en: "Automated industrial machinery line inside modern factory",
       ar: "خط إنتاج ومعدات صناعية داخل مصنع حديث",
     },
-    tag: { en: "FACTORY MACHINERY · B2B", ar: "آلات ومصانع · شركات" },
-    bracket: { en: "EGP 2M – 40M+", ar: "2 – 40+ مليون" },
+    tag: { en: "Factory Machinery", ar: "تمويل معدات المصانع" },
+    bracket: { en: "Businesses (B2B)", ar: "الشركات" },
   },
 ] as const;
 
@@ -300,21 +300,20 @@ export function ElenaHeroCollage() {
             {/* Explicit spacer clearing 73px fixed AtelierNavbar + Slim Showcase Header Strip */}
             <div className="h-[88px] shrink-0" aria-hidden="true" />
             <div className="flex shrink-0 items-center justify-between gap-4 px-4 pt-2 pb-3 lg:px-6">
-              <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#D8B159] uppercase mm-tabular">
+              <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.08em] text-[#D8B159] mm-tabular">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#D8B159]"
                   aria-hidden="true"
                 />
                 <span>
-                  {isAr
-                    ? "01 — 04 · مسارات التمويل المختارة بالقاهرة"
-                    : "01 — 04 · SELECTED CAIRO TRACKS"}
+                  <span dir="ltr" className="inline-block">01–04</span>{" "}
+                  | {isAr ? "خيارات التمويل" : "Selected Financing Options"}
                 </span>
               </p>
               <p className="text-xs font-medium text-[#E6D3A3]">
                 {isAr
-                  ? "اضغط على أي بطاقة لمعاينة الملف وقائمة الأوراق"
-                  : "Click any card to inspect case & checklist"}
+                  ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
+                  : "Select an option to explore its details and requirements."}
               </p>
             </div>
 
@@ -429,27 +428,20 @@ export function ElenaHeroCollage() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.06, ease: HERO_EASE }}
-                  className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-[#D8B159]/40 bg-[#050504]/75 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.11em] text-[#E6D3A3] backdrop-blur-md sm:px-3.5 sm:text-xs sm:tracking-[0.14em]"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8B159]/40 bg-[#050504]/75 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#E6D3A3] backdrop-blur-md sm:whitespace-nowrap sm:px-3.5 sm:text-xs sm:tracking-[0.06em]"
                 >
                   <span
                     className="atelier-beacon-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[#D8B159]"
                     aria-hidden="true"
                   />
-                  {/* Tight crisp 1-line mobile pill (< 1024px) */}
-                  <span className="lg:hidden">
+                  <span>
                     {isAr
-                      ? "تيسير التمويل البنكي بالقاهرة · أفراد وشركات"
-                      : "CAIRO LOAN FACILITATION · B2C & B2B"}
-                  </span>
-                  {/* Preserved exact desktop eyebrow (>= 1024px) */}
-                  <span className="hidden lg:inline">
-                    {isAr
-                      ? "موني ميكرز · وساطة تمويل بنكي بالقاهرة"
-                      : "MONEY MAKERS · CAIRO LOAN FACILITATION"}
+                      ? "تسهيل إجراءات التمويل البنكي للأفراد والشركات"
+                      : "Bank Financing Facilitation | Individuals & Businesses"}
                   </span>
                 </motion.p>
 
-                <h1 className="font-display text-[2.85rem] font-bold leading-[0.96] text-[#F7F4EC] sm:text-6xl lg:text-[clamp(3.6rem,6.5vw,5.75rem)]">
+                <h1 className="font-display text-[2.25rem] font-bold leading-[1.04] text-[#F7F4EC] sm:text-5xl lg:text-[clamp(3.15rem,5.4vw,4.95rem)]">
                   {isAr ? (
                     <>
                       <motion.span
@@ -458,7 +450,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.14, ease: HERO_EASE }}
                         className="block"
                       >
-                        موّل
+                        لكل احتياج
                       </motion.span>
                       {" "}
                       <motion.span
@@ -467,7 +459,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.22, ease: HERO_EASE }}
                         className="block text-[#D8B159]"
                       >
-                        طموحك
+                        خيارات تمويل
                       </motion.span>
                       {" "}
                       <motion.span
@@ -476,7 +468,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.3, ease: HERO_EASE }}
                         className="block"
                       >
-                        بوضوح تام
+                        تناسبه.
                       </motion.span>
                     </>
                   ) : (
@@ -487,7 +479,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.14, ease: HERO_EASE }}
                         className="block"
                       >
-                        Finance
+                        Your Needs.
                       </motion.span>
                       {" "}
                       <motion.span
@@ -496,7 +488,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.22, ease: HERO_EASE }}
                         className="block text-[#D8B159]"
                       >
-                        Your Ambition
+                        The Right
                       </motion.span>
                       {" "}
                       <motion.span
@@ -505,7 +497,7 @@ export function ElenaHeroCollage() {
                         transition={{ duration: 0.62, delay: 0.3, ease: HERO_EASE }}
                         className="block"
                       >
-                        in Motion
+                        Financing Options.
                       </motion.span>
                     </>
                   )}
@@ -528,7 +520,7 @@ export function ElenaHeroCollage() {
                       aria-hidden="true"
                     />
                     <span className="relative z-10">
-                      {isAr ? "ابدأ تقييم ملفك" : "Start Your File"}
+                      {isAr ? "ابدأ تجهيز ملفك" : "Start Your Application"}
                     </span>
                   </button>
 
@@ -537,7 +529,9 @@ export function ElenaHeroCollage() {
                     tabIndex={heroPassThrough ? -1 : undefined}
                     className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-[#D8B159]/45 bg-[#050504]/75 px-5 text-sm font-semibold text-[#F7F4EC] backdrop-blur-md transition-all duration-300 hover:border-[#D8B159] hover:bg-[#241D11] hover:shadow-[0_0_24px_rgba(216,177,89,0.18)]"
                   >
-                    <span>{isAr ? "استكشف المسارات" : "Explore Tracks"}</span>
+                    <span>
+                      {isAr ? "اعرف خيارات التمويل" : "Explore Financing Options"}
+                    </span>
                     <ArrowUpRight
                       className={`h-4 w-4 text-[#D8B159] transition-transform duration-300 ${
                         isAr
@@ -556,15 +550,15 @@ export function ElenaHeroCollage() {
                   transition={{ duration: 0.52, delay: 0.44, ease: HERO_EASE }}
                   className="mt-2 rounded-2xl border border-[#D8B159]/35 bg-[#050504]/84 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:hidden"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#E6D3A3]">
-                      <Compass className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
+                      <Compass className="h-3.5 w-3.5 shrink-0 text-[#D8B159]" aria-hidden="true" />
                       <span>
-                        {isAr ? "التمويل لمين؟ · دليل ٣٠ ثانية" : "Who are you financing for?"}
+                        {isAr ? "بتدور على تمويل ليك ولا لشركتك؟" : "Who are you financing for?"}
                       </span>
                     </span>
-                    <span className="text-[10px] font-bold text-[#D8B159]">
-                      {isAr ? "بدون تسجيل" : "30s Guide"}
+                    <span className="shrink-0 text-[10.5px] font-bold text-[#D8B159]">
+                      {isAr ? "دليل في 30 ثانية" : "30-Second Guide"}
                     </span>
                   </div>
                   <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -574,7 +568,7 @@ export function ElenaHeroCollage() {
                       className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-3 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
                     >
                       <User className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
-                      <span>{isAr ? "أفراد (B2C)" : "Individual (B2C)"}</span>
+                      <span>{isAr ? "الأفراد" : "Individuals (B2C)"}</span>
                     </button>
                     <button
                       type="button"
@@ -582,7 +576,7 @@ export function ElenaHeroCollage() {
                       className="flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#D8B159]/45 bg-[#15120B] px-3 text-xs font-bold text-[#F7F4EC] transition-all hover:border-[#D8B159] hover:bg-[#D8B159] hover:text-[#050504] active:scale-[0.97]"
                     >
                       <Building2 className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
-                      <span>{isAr ? "شركات (B2B)" : "Company (B2B)"}</span>
+                      <span>{isAr ? "الشركات" : "Businesses (B2B)"}</span>
                     </button>
                   </div>
                 </motion.div>
@@ -595,11 +589,11 @@ export function ElenaHeroCollage() {
                 transition={{ duration: 0.55, delay: 0.34, ease: HERO_EASE }}
                 className="hidden flex-col items-start gap-2.5 lg:flex lg:items-end"
               >
-                <span className="rounded-full border border-[#2A2518] bg-[#0B0A08]/80 px-4 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#F7F4EC] backdrop-blur-md">
-                  {isAr ? "القاهرة · أفراد وشركات" : "Cairo · B2C & B2B"}
+                <span className="rounded-full border border-[#2A2518] bg-[#0B0A08]/80 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#F7F4EC] backdrop-blur-md">
+                  {isAr ? "الأفراد والشركات" : "Individuals & Businesses"}
                 </span>
-                <span className="rounded-full border border-[#D8B159]/45 bg-[#16130C]/90 px-4 py-1.5 text-xs font-semibold tracking-[0.12em] text-[#D8B159] backdrop-blur-md">
-                  {isAr ? "رسوم خدمة عند الإنجاز" : "Success-Based Advisory"}
+                <span className="rounded-full border border-[#D8B159]/45 bg-[#16130C]/90 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#D8B159] backdrop-blur-md">
+                  {isAr ? "تفاصيل خدمة واضحة ومكتوبة" : "Clear, Written Service Terms"}
                 </span>
                 {!isReduced && (
                   <span className="mt-2 hidden items-center gap-1.5 text-xs font-medium text-[#E6D3A3] lg:inline-flex">
@@ -612,7 +606,7 @@ export function ElenaHeroCollage() {
                       <ArrowDown className="h-3.5 w-3.5 text-[#D8B159]" />
                     </motion.span>
                     <span>
-                      {isAr ? "مرر لكشف المسارات" : "Scroll to unveil cases"}
+                      {isAr ? "مرر لاستكشاف خيارات التمويل" : "Scroll to explore options"}
                     </span>
                   </span>
                 )}
@@ -630,28 +624,32 @@ export function ElenaHeroCollage() {
             : "mx-auto max-w-[90rem] px-4 py-7 sm:px-6 lg:hidden"
         }
       >
-        <div className="mb-3.5 flex items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#D8B159] uppercase mm-tabular">
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#D8B159] mm-tabular">
             <span
               className="h-1.5 w-1.5 rounded-full bg-[#D8B159]"
               aria-hidden="true"
             />
             <span>
-              {isAr
-                ? "01 — 04 · مسارات التمويل بالقاهرة"
-                : "01 — 04 · SELECTED CAIRO TRACKS"}
+              <span dir="ltr" className="inline-block">01–04</span>{" "}
+              | {isAr ? "خيارات التمويل" : "Selected Financing Options"}
             </span>
           </p>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E6D3A3] lg:hidden">
-            <span>{isAr ? "اسحب" : "Swipe"}</span>
+            <span>{isAr ? "اسحب" : "Swipe to explore"}</span>
             <ArrowRight className="h-3 w-3 text-[#D8B159] rtl:rotate-180" aria-hidden="true" />
           </span>
           <p className="hidden text-xs font-medium text-[#E6D3A3] lg:block">
             {isAr
-              ? "اضغط على أي بطاقة لمعاينة الملف وقائمة الأوراق"
-              : "Click any card to inspect case & checklist"}
+              ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
+              : "Select an option to explore its details and requirements."}
           </p>
         </div>
+        <p className="mb-3 text-xs font-medium text-[#E6D3A3]/85 lg:hidden">
+          {isAr
+            ? "اختار نوع التمويل عشان تعرف تفاصيله والورق المطلوب."
+            : "Select an option to explore its details and requirements."}
+        </p>
 
         {/* Snap-Swipe Horizontal Carousel on Mobile (< 1024px) */}
         <div

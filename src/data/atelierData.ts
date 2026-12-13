@@ -77,30 +77,39 @@ export interface DeskContact {
 export const SITE_EMAILS: DeskContact[] = [
   {
     id: "general",
-    role: { en: "Client Advisory & Dossier Desk", ar: "مكتب الاستشارات وتجهيز الملفات" },
+    role: {
+      en: "Client Advisory & Application Support",
+      ar: "استشارات العملاء وتجهيز الملفات",
+    },
     email: "info@moneymakerseg.com",
     scope: {
-      en: "Individual (B2C) and corporate (B2B) financing inquiries, initial diagnostics, and fee scope.",
-      ar: "استفسارات تمويل الأفراد والشركات، الفحص المبدئي للملف، وتوضيح نطاق الأتعاب.",
+      en: "Individual and business financing inquiries, initial review, and written service terms.",
+      ar: "استفسارات تمويل الأفراد والشركات، الفحص المبدئي للملف، وتوضيح تفاصيل الخدمة.",
     },
   },
   {
     id: "leadership",
-    role: { en: "Executive & Corporate Structuring", ar: "الإدارة التنفيذية وهيكلة الشركات" },
+    role: {
+      en: "Executive & Corporate Financing",
+      ar: "الإدارة وتمويل الشركات",
+    },
     person: { en: "Mahmoud Mansour", ar: "محمود منصور" },
     email: "m.mansour@moneymakerseg.com",
     scope: {
-      en: "High-value B2B credit structuring, strategic institutional partnerships, and escalations.",
-      ar: "هيكلة التسهيلات الائتمانية الكبرى للشركات والشراكات المصرفية والمؤسسية.",
+      en: "Corporate financing requests, institutional partnerships, and executive support.",
+      ar: "تمويل الشركات والشراكات المؤسسية والتنسيق التنفيذي.",
     },
   },
   {
     id: "careers",
-    role: { en: "Talent & Advisory Careers", ar: "الموارد البشرية والانضمام للفريق" },
+    role: {
+      en: "Careers",
+      ar: "الوظائف والانضمام لفريق العمل",
+    },
     email: "hr@moneymakerseg.com",
     scope: {
-      en: "Credit analysts, banking relationship specialists, and Cairo file-coordination roles.",
-      ar: "محللو الائتمان، أخصائيو العلاقات المصرفية، وفريق تنسيق ملفات القاهرة.",
+      en: "Credit analysts, banking relationship specialists, and application-coordination roles.",
+      ar: "محللو الائتمان، أخصائيو العلاقات المصرفية، وفريق تنسيق الملفات.",
     },
   },
 ];
@@ -450,15 +459,15 @@ export const SPECIALTIES: FinancingSpecialty[] = [
 ];
 
 export const BUYER_PERSONAS: BuyerPersona[] = [
-  // B2C (6 exact personas from briefs/canva-brand.md)
+  // Individuals (6 profiles)
   {
     id: "salaried-employees",
     number: "01",
     segment: "B2C",
-    title: { en: "Salaried Employees", ar: "الموظف الدخل الثابت" },
+    title: { en: "Salaried Employees", ar: "الموظفين وأصحاب الدخل الثابت" },
     need: {
-      en: "Organizing HR/salary proof, understanding CBE DBR limits, and eliminating repeated branch visits.",
-      ar: "تجهيز مفردات المرتب وفهم حدود عبء الدين لتقليل مشاوير الفروع وتوفير وقتك.",
+      en: "Organizing HR/salary proof, understanding repayment capacity, and preparing a complete bank application.",
+      ar: "تجهيز مفردات المرتب وفهم القدرة على السداد وتنظيم ملف التمويل البنكي.",
     },
     specialtyId: "personal-buyout-self-employed",
   },
@@ -466,10 +475,13 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "professionals-self-employed",
     number: "02",
     segment: "B2C",
-    title: { en: "Professionals & Self-Employed", ar: "صاحب المهنة أو الشغل الحر" },
+    title: {
+      en: "Professionals & Self-Employed",
+      ar: "أصحاب المهن الحرة والأعمال الخاصة",
+    },
     need: {
-      en: "Documenting freelance, clinic, engineering, or office income accurately for bank underwriting.",
-      ar: "توثيق دخل العيادات والمكاتب والعمل الحر بصورة واضحة ومقبولة للبنوك.",
+      en: "Documenting independent, clinic, engineering, or office income clearly for relevant bank programs.",
+      ar: "توثيق دخل العيادات والمكاتب والأعمال الخاصة بصورة واضحة ومقبولة للبنوك.",
     },
     specialtyId: "personal-buyout-self-employed",
   },
@@ -477,10 +489,10 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "credit-card-holders",
     number: "03",
     segment: "B2C",
-    title: { en: "Credit Card Holders", ar: "صاحب الكريديت كارد أو التاريخ الائتماني الجيد" },
+    title: { en: "Credit Card Holders", ar: "أصحاب الكروت الائتمانية" },
     need: {
-      en: "Leveraging a strong i-Score and clean repayment track record into structured bank financing.",
-      ar: "استثمار السجل الائتماني القوي والالتزام في السداد للحصول على خيارات تمويل أنسب.",
+      en: "Understanding how your credit history and card record fit relevant bank financing programs.",
+      ar: "استثمار التاريخ الائتماني الجيد والالتزام في السداد لفهم خيارات التمويل المناسبة.",
     },
     specialtyId: "personal-buyout-self-employed",
   },
@@ -488,10 +500,13 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "existing-borrowers",
     number: "04",
     segment: "B2C",
-    title: { en: "Existing Borrowers (Buyout / Top-Up)", ar: "الشخص اللي عنده قرض قائم ومحتاج تمويل تاني" },
+    title: {
+      en: "Existing Borrowers | Buyout & Top-Up",
+      ar: "أصحاب القروض الحالية | شراء المديونية أو تمويل إضافي",
+    },
     need: {
-      en: "Navigating loan buyouts, top-ups, or secondary facilities safely within CBE 50% DBR rules.",
-      ar: "تنظيم شراء المديونية أو زيادة القرض القائم بأمان داخل حدود عبء الدين.",
+      en: "Navigating loan buyouts, top-ups, or additional financing options within bank eligibility rules.",
+      ar: "تنظيم شراء المديونية أو التمويل الإضافي وفق شروط التقديم البنكية.",
     },
     specialtyId: "personal-buyout-self-employed",
   },
@@ -499,10 +514,13 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "property-owners-liquidity",
     number: "05",
     segment: "B2C",
-    title: { en: "Property Owners Seeking Liquidity", ar: "مالك الوحدة السكنية اللي محتاج سيولة" },
+    title: {
+      en: "Property Owners Seeking Liquidity",
+      ar: "أصحاب العقارات اللي محتاجين سيولة",
+    },
     need: {
-      en: "Unlocking structured bank financing backed by existing Cairo residential ownership documentation.",
-      ar: "الحصول على تمويل منظم بضمان أوراق ومستندات الوحدة السكنية المملوكة.",
+      en: "Exploring bank financing programs supported by owned residential property documentation.",
+      ar: "استكشاف برامج التمويل البنكي المتاحة لأصحاب العقارات المملوكة.",
     },
     specialtyId: "home-mortgage",
   },
@@ -510,22 +528,25 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "vehicle-education-property-buyers",
     number: "06",
     segment: "B2C",
-    title: { en: "Vehicle, Education & Property Buyers", ar: "طالب تمويل سيارة أو تعليم أو شراء عقار" },
+    title: {
+      en: "Vehicle, Education & Property Buyers",
+      ar: "تمويل عربية أو تعليم أو عقار",
+    },
     need: {
-      en: "Matching car purchases, university tuition, or home finishing directly with the right retail program.",
-      ar: "مطابقة هدفك (سيارة أو تعليم أو شراء وتشطيب عقار) مع البرنامج البنكي الأنسب.",
+      en: "Reviewing bank requirements for vehicle, education, or property financing goals.",
+      ar: "مراجعة شروط البنوك لتمويل عربية أو تعليم أو عقار حسب احتياجك.",
     },
     specialtyId: "auto-financing",
   },
-  // B2B (6 exact personas from briefs/canva-brand.md)
+  // Businesses (6 profiles)
   {
     id: "working-capital-companies",
     number: "07",
     segment: "B2B",
-    title: { en: "Businesses Seeking Working Capital", ar: "شركة قائمة محتاجة رأس مال عامل" },
+    title: { en: "Working Capital", ar: "تمويل رأس المال العامل" },
     need: {
-      en: "Structuring revolving credit and working-capital dossiers for operations, inventory, and payroll.",
-      ar: "هيكلة ملفات رأس المال العامل لتمويل التشغيل والمخزون والرواتب بسلاسة.",
+      en: "Preparing working-capital documentation for operations, inventory, and supplier cycles.",
+      ar: "تجهيز ملفات رأس المال العامل لتمويل التشغيل والمخزون والرواتب.",
     },
     specialtyId: "trade-working-capital",
   },
@@ -533,10 +554,10 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "machinery-equipment-businesses",
     number: "08",
     segment: "B2B",
-    title: { en: "Businesses Financing Machinery & Equipment", ar: "شركة أو مصنع محتاج آلات ومعدات" },
+    title: { en: "Machinery & Equipment", ar: "تمويل الماكينات والمعدات" },
     need: {
-      en: "Assembling industrial capex, medical equipment, and commercial fleet files for credit review.",
-      ar: "تجهيز ملفات تمويل خطوط الإنتاج والآلات والأساطيل والتجهيزات الطبية للجان الائتمان.",
+      en: "Assembling machinery, medical equipment, and commercial fleet files for bank review.",
+      ar: "تجهيز ملفات تمويل الماكينات والمعدات وخطوط الإنتاج للعرض على البنك.",
     },
     specialtyId: "industrial-machinery-restructuring",
   },
@@ -544,10 +565,10 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "expansion-businesses",
     number: "09",
     segment: "B2B",
-    title: { en: "Businesses Planning Expansion", ar: "شركة عايزة تتوسع أو تفتح فرع جديد" },
+    title: { en: "Business Expansion", ar: "تمويل توسعات الشركات" },
     need: {
-      en: "Preparing growth projections, audited financials, and facility proposals for new branches.",
-      ar: "إعداد دراسات التوسع والقوائم المالية المعتمدة لفتح فروع جديدة أو عقود أكبر.",
+      en: "Organizing audited financials and expansion records for new branches or larger contracts.",
+      ar: "تنظيم القوائم المالية ومستندات التوسع لفتح فروع جديدة أو الدخول في تعاقدات أكبر.",
     },
     specialtyId: "corporate-sme-expansion",
   },
@@ -555,10 +576,13 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "collection-gap-businesses",
     number: "10",
     segment: "B2B",
-    title: { en: "Businesses Facing Collection Gaps", ar: "شركة عندها فجوة تحصيل مؤقتة" },
+    title: {
+      en: "Collection Gaps",
+      ar: "تمويل احتياجات السيولة بسبب تأخر التحصيل",
+    },
     need: {
-      en: "Bridging receivables timing mismatches with disciplined short-term bank liquidity lines.",
-      ar: "سد فجوات التحصيل المؤقتة عبر تسهيلات سيولة قصيرة الأجل مناسبة لدورة العمل.",
+      en: "Reviewing short-term liquidity options to bridge temporary receivables timing gaps.",
+      ar: "دراسة خيارات السيولة المناسبة لسد فجوات التحصيل المؤقتة.",
     },
     specialtyId: "trade-working-capital",
   },
@@ -566,10 +590,10 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "distressed-restructuring-businesses",
     number: "11",
     segment: "B2B",
-    title: { en: "Financially Distressed Businesses", ar: "شركة متعثرة ومحتاجة إعادة هيكلة" },
+    title: { en: "Financial Challenges", ar: "شركات بتواجه تحديات مالية" },
     need: {
-      en: "Auditing existing obligations and organizing realistic bank debt-restructuring proposals.",
-      ar: "مراجعة الالتزامات القائمة وإعداد مقترحات واقعية لإعادة هيكلة المديونيات مع البنوك.",
+      en: "Reviewing existing obligations and preparing realistic restructuring proposals for bank discussions.",
+      ar: "مراجعة الالتزامات الحالية وتجهيز مقترحات واقعية لمناقشتها مع البنك.",
     },
     specialtyId: "industrial-machinery-restructuring",
   },
@@ -577,10 +601,10 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
     id: "new-businesses-startups",
     number: "12",
     segment: "B2B",
-    title: { en: "New Businesses & Startups", ar: "مشروع جديد أو شركة ناشئة" },
+    title: { en: "New Businesses & Startups", ar: "الشركات الجديدة والناشئة" },
     need: {
-      en: "Clarifying early-stage bank eligibility, collateral options, and realistic documentation readiness.",
-      ar: "توضيح شروط الأهلية المبكرة وخيارات الضمانات وتجهيز مستندات الشركات الناشئة بواقعية.",
+      en: "Clarifying early-stage bank requirements and documentation readiness realistically.",
+      ar: "توضيح شروط التقديم والورق المطلوب للشركات الجديدة والناشئة بواقعية.",
     },
     specialtyId: "corporate-sme-expansion",
   },
@@ -589,15 +613,18 @@ export const BUYER_PERSONAS: BuyerPersona[] = [
 export const CLARITY_STAGES: ClarityStage[] = [
   {
     index: "01",
-    tag: { en: "Stage 01 · Diagnostic", ar: "المرحلة ٠١ · الفحص المبدئي" },
-    title: { en: "Diagnostic & Realistic DBR", ar: "الاستشارة وفهم احتياجك بدقة" },
+    tag: { en: "Stage 01", ar: "المرحلة 01" },
+    title: {
+      en: "Financial Profile & Eligibility Review",
+      ar: "دراسة وضعك المالي وشروط التقديم",
+    },
     summary: {
-      en: "We review your B2C income profile or B2B financials, assess Central Bank of Egypt eligibility ratios, and explain our transparent success-based fee terms upfront.",
-      ar: "ندرس وضعك المالي (أفراد أو شركات)، نراجع نسبة عبء الدين بواقعية، ونوضح نطاق الأتعاب بشفافية قبل البدء.",
+      en: "We review your income or business financials, existing commitments and relevant eligibility requirements, and explain our service terms.",
+      ar: "بنراجع دخلك أو الوضع المالي لشركتك والتزاماتك الحالية، ونوضحلك شروط التقديم وتفاصيل خدمتنا.",
     },
     deliverable: {
-      en: "Output: Written scope, realistic EGP bracket & gap map",
-      ar: "المخرج: نطاق عمل واضح وتقدير واقعي وخريطة النواقص",
+      en: "Written service scope, indicative financing range and missing requirements.",
+      ar: "تفاصيل الخدمة مكتوبة، ونطاق تمويل تقديري، والورق اللي محتاج تكمله.",
     },
     image: "/images/flux-advisory-desk.jpg",
     imageAlt: {
@@ -607,28 +634,34 @@ export const CLARITY_STAGES: ClarityStage[] = [
   },
   {
     index: "02",
-    tag: { en: "Stage 02 · Alignment", ar: "المرحلة ٠٢ · المطابقة المصرفية" },
-    title: { en: "Egyptian Bank Channel Matching", ar: "اختيار القناة والبرنامج البنكي الأنسب" },
+    tag: { en: "Stage 02", ar: "المرحلة 02" },
+    title: {
+      en: "Finding Relevant Bank Financing Programs",
+      ar: "تحديد برامج التمويل المناسبة ليك",
+    },
     summary: {
-      en: "Instead of shotgun applications that hurt your credit record, we map your exact profile to Egyptian banks whose current credit policy fits your sector and tenure.",
-      ar: "بدلاً من التقديم العشوائي الذي يضر بسجلك الائتماني، نطابق ملفك مع البنوك المصرية التي تناسب قطاعك وظروفك.",
+      en: "We assess relevant bank programs based on your employment, business activity, income evidence and credit history, where applicable.",
+      ar: "بندرس برامج التمويل حسب طبيعة شغلك أو نشاطك، وإثبات دخلك وتاريخك الائتماني، حسب شروط كل برنامج.",
     },
     deliverable: {
-      en: "Output: Curated bank-program shortlist & comparison",
-      ar: "المخرج: قائمة مختارة بالبرامج البنكية الأنسب ومقارنة واضحة",
+      en: "A shortlist of relevant financing options and their requirements.",
+      ar: "خيارات التمويل المناسبة لحالتك وشروط كل اختيار.",
     },
   },
   {
     index: "03",
-    tag: { en: "Stage 03 · Architecture", ar: "المرحلة ٠٣ · هندسة الملف" },
-    title: { en: "Underwriting-Ready Dossier Assembly", ar: "تجهيز وتنظيم ملف بنكي متكامل" },
+    tag: { en: "Stage 03", ar: "المرحلة 03" },
+    title: {
+      en: "Preparing Your Financing Application",
+      ar: "تجهيز ملف التمويل",
+    },
     summary: {
-      en: "We verify Commercial Registers, bank statements, income certificates, and cash-flow notes so credit reviewers receive one cohesive, discrepancy-free dossier.",
-      ar: "نراجع السجل التجاري وكشوف الحسابات وإثباتات الدخل والبيانات المالية لتسليم ملف موحد خالٍ من التعارضات.",
+      en: "We review and organize the required documents, which may include income evidence, bank statements, commercial registration or professional licenses, depending on the program.",
+      ar: "بنراجع ونرتب الورق المطلوب، سواء إثبات الدخل أو كشوف الحساب أو السجل التجاري أو ترخيص مزاولة المهنة، حسب البرنامج اللي هتقدم عليه.",
     },
     deliverable: {
-      en: "Output: Complete, pre-audited bank submission pack",
-      ar: "المخرج: ملف تقديم بنكي كامل ومراجع مسبقاً",
+      en: "Reviewed application documents ready for submission.",
+      ar: "ملف متراجع ومترتب للتقديم للبنك.",
     },
     image: "/images/flux-hero-portal.jpg",
     imageAlt: {
@@ -638,15 +671,18 @@ export const CLARITY_STAGES: ClarityStage[] = [
   },
   {
     index: "04",
-    tag: { en: "Stage 04 · Execution", ar: "المرحلة ٠٤ · المتابعة الفعالة" },
-    title: { en: "Active Bank Follow-Up Until Decision", ar: "المتابعة المستمرة حتى قرار البنك" },
+    tag: { en: "Stage 04", ar: "المرحلة 04" },
+    title: {
+      en: "Following Up Until the Bank’s Decision",
+      ar: "متابعة الطلب لحد قرار البنك",
+    },
     summary: {
-      en: "We coordinate appraisal steps, respond swiftly to supplemental credit-committee requests, and keep you updated until the bank issues its independent credit decision.",
-      ar: "نتابع خطوات الاستعلام والتقييم والرد السريع على طلبات البنك التكميلية حتى صدور قرار البنك المستقل.",
+      en: "We follow up on your application, coordinate additional document requests and keep you informed of updates.",
+      ar: "بنتابع طلبك مع البنك، وننسق معاك لو فيه ورق إضافي مطلوب، ونطلعك على آخر التطورات.",
     },
     deliverable: {
-      en: "Note: Final credit decision rests exclusively with the lending bank",
-      ar: "تنويه: قرار الموافقة النهائي يخص البنك المموّل وحده",
+      en: "The final credit decision rests exclusively with the lending bank.",
+      ar: "قرار الموافقة على التمويل أو رفضه بيرجع للبنك وحده.",
     },
     image: "/images/mg-advisory-handshake.jpg",
     imageAlt: {

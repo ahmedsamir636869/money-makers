@@ -42,13 +42,13 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Money Makers Egypt — Final Design | Finance Made Clear",
+  title: "Money Makers Egypt | Bank Financing, Made Clearer.",
   description:
-    "Independent Cairo bank-loan facilitation & documentation partner for individuals (B2C) and companies (B2B). Car loans, mortgages, corporate expansion, fleet, capex, working capital, and debt restructuring.",
+    "Money Makers Egypt is an independent financing facilitation company helping individuals and businesses understand relevant bank financing options, prepare their applications and follow up with banks.",
   openGraph: {
-    title: "Money Makers Egypt — Final Design | Finance Made Clear",
+    title: "Money Makers Egypt | Bank Financing, Made Clearer.",
     description:
-      "Structuring Cairo's capital with clarity. Independent B2C & B2B Egyptian bank-loan dossier architecture, multi-bank matching, and transparent success-based advisory.",
+      "Your Needs. The Right Financing Options. Independent bank financing facilitation for individuals and businesses in Greater Cairo, Egypt.",
     type: "website",
     locale: "en_EG",
   },

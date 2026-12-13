@@ -106,23 +106,23 @@ export function OriginalClarityJourney() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Architectural Sculpture & Scroll-Reactive SVG */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D8B159]">
+            <p className="text-xs font-bold tracking-[0.14em] text-[#D8B159]">
               {isAr
-                ? "منهجية ماني ميكرز · ٤ مراحل"
-                : "SOVEREIGN ARCHITECTURE · 4 STAGES"}
+                ? "رحلة التمويل | 4 مراحل"
+                : "Your Financing Journey | 4 Stages"}
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F1E6] sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-bold leading-[1.14] tracking-[-0.02em] text-[#F5F1E6] sm:text-5xl">
               {isAr ? (
                 <>
-                  <span>من أوراق متفرقة</span>{" "}
-                  <span className="font-serif block text-[#D8B159]">إلى ملف بنكي واضح</span>
+                  <span>من أول ما نفهم احتياجك</span>{" "}
+                  <span className="block text-[#D8B159]">لحد قرار البنك.</span>
                 </>
               ) : (
                 <>
-                  <span>From Scattered Paperwork</span>{" "}
+                  <span>From Understanding Your Needs</span>{" "}
                   <span className="font-serif italic block font-semibold text-[#D8B159]">
-                    to Bank-Ready Clarity
+                    to the Bank’s Decision
                   </span>
                 </>
               )}
@@ -130,8 +130,8 @@ export function OriginalClarityJourney() {
 
             <p className="mt-4 text-sm leading-relaxed text-[#F5F1E6]/78">
               {isAr
-                ? "شاهد كيف تتحول مسارات المستندات المتشابكة إلى أربعة خطوط بنكية مستقيمة ومنضبطة مع كل مرحلة."
-                : "Watch tangled borrower paperwork untangle into four disciplined underwriting tracks as you scroll through each Cairo stage."}
+                ? "اعرف إزاي بندرس وضعك المالي، ونجهز طلب التمويل، ونتابعه مع البنك."
+                : "Explore how we assess your profile, prepare your application, and follow up with the bank."}
             </p>
 
             {/* Framed Sculpture Plate: Four Ascending Champagne-Gold Monoliths */}
@@ -152,9 +152,9 @@ export function OriginalClarityJourney() {
 
               {/* Scroll-Reactive Knot-to-Clarity SVG Diagram */}
               <div className="border-t border-[#D8B159]/22 bg-[#090806] p-4 sm:p-5">
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em]">
+                <div className="flex items-center justify-between text-xs font-semibold tracking-[0.08em]">
                   <span className="text-[#E6D3A3]">
-                    {isAr ? "تحول الملف · فوضى ← انضباط" : "KNOT → CLARITY ALIGNMENT"}
+                    {isAr ? "مراحل تجهيز الطلب" : "Application Progress"}
                   </span>
                   <span
                     ref={pctLabelRef}
@@ -211,8 +211,8 @@ export function OriginalClarityJourney() {
             {/* Compact Sticky Mobile Stage Progress Pill Bar (< 1024px) */}
             <div className="sticky top-[74px] z-30 lg:hidden">
               <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#D8B159]/38 bg-[#090806]/94 px-3 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.72)] backdrop-blur-xl">
-                <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E6D3A3]">
-                  {isAr ? "المراحل" : "STAGES"}
+                <span className="text-[11px] font-bold tracking-[0.04em] text-[#E6D3A3]">
+                  {isAr ? "مراحل تجهيز الطلب" : "Application Progress"}
                 </span>
                 <div className="flex items-center gap-1.5">
                   {CLARITY_STAGES.map((stage, idx) => {
@@ -323,17 +323,23 @@ export function OriginalClarityJourney() {
                 aria-hidden="true"
                 className="atelier-specular-beam pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#D8B159]/85 to-transparent"
               />
-              <div className="relative z-10 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D8B159]">
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                <span>{isAr ? "ابدأ الخطوة ٠١ الآن" : "STEP 01 · 30-SECOND GUIDE"}</span>
+              <div className="relative z-10 flex items-center gap-2 text-xs font-bold tracking-[0.08em] text-[#D8B159]">
+                <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {isAr
+                    ? "الخطوة الأولى | دليل في 30 ثانية"
+                    : "Step 01 | 30-Second Guide"}
+                </span>
               </div>
               <h3 className="relative z-10 mt-2.5 text-2xl font-bold text-[#F5F1E6]">
-                {isAr ? "جاهز للخطوة الأولى؟" : "Ready for Step 01?"}
+                {isAr
+                  ? "جاهز تبدأ أول خطوة؟"
+                  : "Ready to Take the First Step?"}
               </h3>
               <p className="relative z-10 mt-2 text-xs leading-relaxed text-[#E6D3A3]/82 sm:text-sm">
                 {isAr
-                  ? "اختر قطاعك وهدفك التمويلي واطلب مكالمة مستشار القاهرة في ٣٠ ثانية — بدون تسجيل وبدون إدخال أي رقم قومي."
-                  : "Choose your profile, pick your financing goal, and request a Cairo advisor call in 30 seconds — zero login or National ID needed."}
+                  ? "حدد نوع التمويل اللي محتاجه واطلب مكالمة من فريقنا، من غير تسجيل حساب أو إدخال رقمك القومي."
+                  : "Choose your profile and financing goal, then request a call from our team. No account registration or national ID required."}
               </p>
 
               <div className="relative z-10 mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -345,7 +351,7 @@ export function OriginalClarityJourney() {
                   className="atelier-gold-shimmer inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#CFA349] via-[#E6D3A3] to-[#D8B159] px-6 text-xs font-extrabold text-[#060605] shadow-[0_10px_28px_rgba(216,177,89,0.28)] transition-shadow hover:shadow-[0_12px_34px_rgba(216,177,89,0.44)] sm:w-auto sm:text-sm"
                 >
                   <span className="relative z-10">
-                    {isAr ? "ابدأ دليل ٣٠ ثانية للملف" : "Launch 30s Guided Dossier"}
+                    {isAr ? "ابدأ دلوقتي" : "Start Your Financing Guide"}
                   </span>
                   <ArrowRight className="relative z-10 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </motion.button>
@@ -355,7 +361,7 @@ export function OriginalClarityJourney() {
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D8B159]/45 bg-[#0D0C09] px-5 text-xs font-bold text-[#E6D3A3] transition-colors hover:border-[#D8B159] hover:text-[#F5F1E6] sm:w-auto sm:text-sm"
                 >
                   <PhoneCall className="h-3.5 w-3.5 text-[#D8B159]" aria-hidden="true" />
-                  <span>{isAr ? "تواصل مع مكتب القاهرة" : "Contact Cairo Desk"}</span>
+                  <span>{isAr ? "تواصل مع فريقنا" : "Contact Our Team"}</span>
                 </Link>
               </div>
             </motion.div>
